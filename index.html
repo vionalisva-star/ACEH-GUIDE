@@ -1,840 +1,172 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>A.C.E.H. CMS — Destinasi Wisata Banda Aceh</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
-    rel="stylesheet"
-  />
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://unpkg.com/lucide@latest"></script>
-  <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
-            mono: ['JetBrains Mono', 'monospace'],
-          },
-          colors: {
-            aceh: {
-              bg: '#F7F9F7',
-              card: '#FFFFFF',
-              emerald: '#0A5C3B',
-              emeraldHover: '#08492F',
-              mint: '#D6F5E3',
-              mintText: '#0B6B3A',
-              border: '#E2E8E4',
-              muted: '#526059',
-              ink: '#111815',
-            },
-          },
-        },
-      },
-    };
-  </script>
-  <style>
-    body {
-      background-color: #F7F9F7;
-      color: #111815;
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
-    }
-    .code-meta {
-      font-family: 'JetBrains Mono', monospace;
-    }
-    @media print {
-      .no-print {
-        display: none !important;
-      }
-      body {
-        background: #FFFFFF;
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A.C.E.H. — Destinasi Banda Aceh</title>
+<style>
+:root{--bg:#f7f9f7;--tx:#111815;--cd:#fff;--bd:#dce5df;--mt:#526059;--fs:1}
+body.dk{--bg:#0f172a;--tx:#f8fafc;--cd:#1e293b;--bd:#334155;--mt:#cbd5e1}
+body.lg{--fs:1.15} body.xl{--fs:1.3}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--tx);font-size:calc(16px*var(--fs));line-height:1.5}
+header{background:#18181b;color:#fff;padding:12px 16px;position:sticky;top:0;z-index:10}
+.brand{color:#10b981;font-weight:800;margin-bottom:8px;font-size:.95rem}
+.bar{display:flex;gap:8px;flex-wrap:wrap}
+.grp{display:flex;background:#27272a;border:1.5px solid #52525b;border-radius:8px;overflow:hidden}
+.btn{background:none;color:#e4e4e7;border:0;padding:7px 12px;font-weight:800;font-size:.82rem;cursor:pointer}
+.btn.on{background:#047857;color:#fff} .btn.th{background:#f59e0b;color:#000}
+main{max-width:720px;margin:auto;padding:18px 16px 50px}
+.wlc{background:#ecfdf5;border:2px solid #6ee7b7;border-radius:16px;padding:14px;display:flex;gap:12px;align-items:center;margin-bottom:16px;color:#064e3b}
+body.dk .wlc{background:#064e3b;color:#ecfdf5;border-color:#10b981}
+.ico{background:#047857;color:#fde047;width:50px;height:50px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;flex-shrink:0}
+.aud{width:100%;background:#065f46;color:#fff;border:0;border-radius:12px;padding:15px;font-weight:800;font-size:1rem;cursor:pointer;margin-bottom:16px}
+.inp{width:100%;padding:11px 12px;border-radius:10px;border:1.5px solid var(--bd);background:var(--cd);color:var(--tx);font-size:.92rem;margin-bottom:14px}
+.card{background:var(--cd);border:2px solid var(--bd);border-radius:16px;padding:16px;margin-bottom:14px;cursor:pointer}
+.card:hover{border-color:#10b981}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}
+.tag{font-size:.74rem;font-weight:800;padding:3px 10px;border-radius:99px;background:#d1fae5;color:#065f46}
+.rate{font-size:.8rem;font-weight:800;color:#b45309}
+.st{font-size:.75rem;font-weight:800;padding:2px 8px;border-radius:6px;background:#dcfce7;color:#166534}
+.st.cl{background:#fee2e2;color:#991b1b}
+.card h3{font-size:1.15rem;font-weight:900;margin-bottom:4px}
+.card p{font-size:.9rem;color:var(--mt)}
+#mdl{position:fixed;inset:0;background:rgba(0,0,0,.65);display:none;padding:16px;overflow:auto;z-index:99}
+#mdl.op{display:block}
+.box{background:var(--bg);max-width:680px;margin:auto;border-radius:16px;padding:18px;position:relative}
+.cls{float:right;background:#ef4444;color:#fff;border:0;width:32px;height:32px;border-radius:50%;font-weight:900;cursor:pointer}
+.rl{border-radius:12px;padding:12px;margin:10px 0;border:2px solid #86efac;background:#f0fdf4;color:#064e3b}
+body.dk .rl{background:#052e16;border-color:#16a34a;color:#ecfdf5}
+.rl.warn{border-color:#fda4af;background:#fff1f2;color:#881337}
+body.dk .rl.warn{background:#4c0519;border-color:#e11d48;color:#ffe4e6}
+.tts{background:rgba(255,255,255,.8);border:1px solid #cbd5e1;border-radius:10px;padding:10px;margin-top:10px;color:var(--tx)}
+body.dk .tts{background:rgba(15,23,42,.6);border-color:#475569}
+.rd{background:#065f46;color:#fff;border:0;border-radius:8px;padding:8px 14px;font-weight:800;cursor:pointer;margin-right:8px}
+.sp{background:#fff;color:#000;border:1.5px solid #cbd5e1;border-radius:8px;padding:8px 12px;font-weight:800;cursor:pointer}
+.imgbox{width:100%;height:190px;background:#d1fae5;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:3rem;margin-bottom:12px}
+</style>
 </head>
-<body class="min-h-screen bg-aceh-bg text-aceh-ink antialiased">
-  <!-- Top CMS Navigation -->
-  <header class="sticky top-0 z-30 border-b border-aceh-border bg-white/95 backdrop-blur no-print">
-    <div class="mx-auto flex max-w-4xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
-      <div class="flex items-center gap-3">
-        <button
-          type="button"
-          onclick="resetFiltersAndGoHome()"
-          class="flex items-center gap-2.5 text-left group"
-          title="Kembali ke beranda CMS"
-        >
-          <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-aceh-mint text-aceh-emerald ring-1 ring-aceh-emerald/15 transition group-hover:scale-105">
-            <i data-lucide="shield-check" class="h-5 w-5"></i>
-          </span>
-          <div>
-            <div class="text-sm font-extrabold leading-tight tracking-tight text-aceh-ink">
-              A.C.E.H. CMS
-            </div>
-            <div class="text-[11px] font-medium text-aceh-muted">
-              Banda Aceh Heritage
-            </div>
-          </div>
-        </button>
-
-        <nav class="flex items-center gap-2 pl-1 sm:pl-3">
-          <button
-            type="button"
-            onclick="setStatusFilter('all')"
-            class="inline-flex items-center gap-1.5 rounded-full bg-[#ECEFED] px-3.5 py-1.5 text-xs font-semibold text-aceh-ink hover:bg-[#E1E6E2] transition"
-          >
-            <i data-lucide="compass" class="h-3.5 w-3.5 text-aceh-emerald"></i>
-            <span>Destinasi</span>
-          </button>
-          <button
-            type="button"
-            onclick="openCreateModal()"
-            class="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-1.5 text-xs font-semibold text-aceh-ink ring-1 ring-aceh-border hover:bg-aceh-bg transition"
-          >
-            <i data-lucide="plus-circle" class="h-3.5 w-3.5 text-aceh-emerald"></i>
-            <span>Tambah</span>
-          </button>
-        </nav>
-      </div>
-
-      <div class="flex items-center gap-2">
-        <button
-          type="button"
-          onclick="downloadStandaloneHtml()"
-          class="inline-flex items-center gap-1.5 rounded-xl border border-aceh-border bg-white px-3 py-1.5 text-xs font-semibold text-aceh-ink hover:bg-aceh-bg transition"
-          title="Unduh salinan index.html"
-        >
-          <i data-lucide="download" class="h-3.5 w-3.5 text-aceh-emerald"></i>
-          <span class="hidden sm:inline">Unduh HTML</span>
-        </button>
-        <button
-          type="button"
-          onclick="restoreDefaultData()"
-          class="inline-flex items-center gap-1.5 rounded-xl border border-aceh-border bg-white px-3 py-1.5 text-xs font-semibold text-aceh-muted hover:text-aceh-ink hover:bg-aceh-bg transition"
-          title="Kembalikan 8 destinasi bawaan Banda Aceh"
-        >
-          <i data-lucide="rotate-ccw" class="h-3.5 w-3.5"></i>
-          <span class="hidden sm:inline">Reset Data</span>
-        </button>
-      </div>
+<body>
+<header>
+  <div class="brand">🔊 A.C.E.H. — Banda Aceh Heritage</div>
+  <div class="bar">
+    <div class="grp">
+      <button class="btn on" id="bi" onclick="lang('id')">ID</button>
+      <button class="btn" id="be" onclick="lang('en')">EN</button>
     </div>
-  </header>
-
-  <!-- Main Container -->
-  <main class="mx-auto max-w-4xl px-4 py-6 sm:px-6 sm:py-8">
-    <!-- Page Header -->
-    <section class="mb-6">
-      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-        <span class="inline-flex items-center gap-1.5 rounded-full bg-aceh-mint px-3 py-1 text-xs font-semibold text-aceh-mintText">
-          <i data-lucide="map-pin" class="h-3.5 w-3.5"></i>
-          Kota Banda Aceh • 8 Destinasi Wisata
-        </span>
-        <span id="stats-summary" class="code-meta text-xs text-aceh-muted"></span>
-      </div>
-
-      <h1 class="text-3xl sm:text-[34px] font-extrabold tracking-tight text-aceh-ink leading-tight">
-        Destinasi Wisata Banda Aceh
-      </h1>
-      <p class="mt-2 text-[15px] leading-relaxed text-aceh-muted max-w-2xl">
-        Kelola norma etika Peumulia Jamee, rekaman audio narasi, palet budaya, dan tautan QR Code fisik untuk destinasi wisata sejarah, religi, dan pesisir di Banda Aceh.
-      </p>
-
-      <!-- Primary CTA Button -->
-      <div class="mt-5 flex flex-col sm:flex-row gap-3">
-        <button
-          type="button"
-          onclick="openCreateModal()"
-          class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-aceh-emerald px-5 py-3.5 text-sm font-semibold text-white shadow-sm hover:bg-aceh-emeraldHover active:scale-[0.99] transition"
-        >
-          <i data-lucide="plus-circle" class="h-4 w-4"></i>
-          <span>Tambah Destinasi Baru</span>
-        </button>
-
-        <!-- Search & Filter Bar -->
-        <div class="flex flex-1 flex-col sm:flex-row gap-2.5">
-          <div class="relative flex-1">
-            <i data-lucide="search" class="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-aceh-muted"></i>
-            <input
-              id="search-input"
-              type="text"
-              oninput="renderDestinations()"
-              placeholder="Cari Masjid Raya, Tsunami, PLTD Apung, Gunongan..."
-              class="w-full rounded-xl border border-aceh-border bg-white py-3 pl-10 pr-4 text-sm text-aceh-ink placeholder:text-aceh-muted/70 focus:border-aceh-emerald focus:outline-none focus:ring-2 focus:ring-aceh-emerald/15"
-            />
-          </div>
-          <select
-            id="status-filter"
-            onchange="renderDestinations()"
-            class="rounded-xl border border-aceh-border bg-white px-3.5 py-3 text-sm font-medium text-aceh-ink focus:border-aceh-emerald focus:outline-none focus:ring-2 focus:ring-aceh-emerald/15"
-          >
-            <option value="all">Semua Status</option>
-            <option value="Terpublikasi">Terpublikasi</option>
-            <option value="Draf">Draf</option>
-          </select>
-        </div>
-      </div>
-    </section>
-
-    <!-- Destination Cards List -->
-    <section id="destinations-list" class="space-y-5"></section>
-
-    <!-- Empty State -->
-    <div
-      id="empty-state"
-      class="hidden rounded-2xl border border-dashed border-aceh-border bg-white p-10 text-center"
-    >
-      <div class="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-aceh-mint text-aceh-emerald">
-        <i data-lucide="compass" class="h-6 w-6"></i>
-      </div>
-      <h3 class="text-base font-bold text-aceh-ink">Tidak ada destinasi yang cocok</h3>
-      <p class="mt-1 text-sm text-aceh-muted">
-        Coba ubah kata kunci pencarian, reset filter status, atau tambahkan destinasi baru.
-      </p>
-      <button
-        type="button"
-        onclick="resetFiltersAndGoHome()"
-        class="mt-4 inline-flex items-center gap-1.5 rounded-xl bg-aceh-emerald px-4 py-2 text-xs font-semibold text-white hover:bg-aceh-emeraldHover"
-      >
-        Tampilkan Semua Destinasi
-      </button>
+    <div class="grp"><button class="btn" id="bf" onclick="font()">T A (Normal)</button></div>
+    <div class="grp">
+      <button class="btn th" id="tl" onclick="theme('light')">☀️</button>
+      <button class="btn" id="td" onclick="theme('dark')">🌙</button>
     </div>
+  </div>
+</header>
 
-    <!-- Footer Vercel Info -->
-    <footer class="mt-10 rounded-2xl border border-aceh-border bg-white p-5 text-xs text-aceh-muted no-print">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div>
-          <span class="font-semibold text-aceh-ink">A.C.E.H. CMS — Banda Aceh Edition</span>
-          <span class="mx-1.5">•</span>
-          <span>Siap di-deploy ke Vercel sebagai <code class="code-meta text-aceh-ink">index.html</code></span>
-        </div>
-        <div class="code-meta text-[11px] text-aceh-muted">
-          Domain target: acehsite.vercel.app
-        </div>
-      </div>
-    </footer>
-  </main>
-
-  <!-- Modal: Tambah / Edit Konten Destinasi -->
-  <div
-    id="editor-modal"
-    class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 p-4 backdrop-blur-[2px] no-print"
-  >
-    <div class="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-aceh-border bg-white p-6 shadow-xl">
-      <div class="flex items-center justify-between border-b border-aceh-border pb-4">
-        <div>
-          <h2 id="editor-modal-title" class="text-lg font-extrabold text-aceh-ink">
-            Tambah Destinasi Baru
-          </h2>
-          <p class="text-xs text-aceh-muted mt-0.5">
-            Atur informasi destinasi Banda Aceh, narasi audio, dan adab Peumulia Jamee.
-          </p>
-        </div>
-        <button
-          type="button"
-          onclick="closeModal('editor-modal')"
-          class="rounded-lg p-1.5 text-aceh-muted hover:bg-aceh-bg hover:text-aceh-ink"
-        >
-          <i data-lucide="x" class="h-5 w-5"></i>
-        </button>
-      </div>
-
-      <form id="destination-form" onsubmit="saveDestination(event)" class="mt-5 space-y-4">
-        <input type="hidden" id="edit-id" />
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div>
-            <label class="block text-xs font-semibold text-aceh-ink mb-1">
-              Nama Destinasi (Indonesia) *
-            </label>
-            <input
-              id="field-title"
-              type="text"
-              required
-              oninput="autoGenerateSlugAndId()"
-              placeholder="Contoh: Museum Tsunami Aceh"
-              class="w-full rounded-xl border border-aceh-border px-3.5 py-2.5 text-sm focus:border-aceh-emerald focus:outline-none focus:ring-2 focus:ring-aceh-emerald/15"
-            />
-          </div>
-
-          <div>
-            <label class="block text-xs font-semibold text-aceh-ink mb-1">
-              Nama Alternatif / Inggris
-            </label>
-            <input
-              id="field-subtitle"
-              type="text"
-              placeholder="Contoh: Aceh Tsunami Museum"
-              class="w-full rounded-xl border border-aceh-border px-3.5 py-2.5 text-sm focus:border-aceh-emerald focus:outline-none focus:ring-2 focus:ring-aceh-emerald/15"
-            />
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <div>
-            <label class="block text-xs font-semibold text-aceh-ink mb-1">
-              Kategori / Palet Budaya
-            </label>
-            <input
-              id="field-category"
-              type="text"
-              placeholder="Contoh: Memorial Heritage"
-              class="w-full rounded-xl border border-aceh-border px-3.5 py-2.5 text-sm focus:border-aceh-emerald focus:outline-none focus:ring-2 focus:ring-aceh-emerald/15"
-            />
-          </div>
-
-          <div>
-            <label class="block text-xs font-semibold text-aceh-ink mb-1">
-              Status Publikasi
-            </label>
-            <select
-              id="field-status"
-              class="w-full rounded-xl border border-aceh-border px-3.5 py-2.5 text-sm focus:border-aceh-emerald focus:outline-none focus:ring-2 focus:ring-aceh-emerald/15"
-            >
-              <option value="Terpublikasi">Terpublikasi</option>
-              <option value="Draf">Draf</option>
-            </select>
-          </div>
-
-          <div>
-            <label class="block text-xs font-semibold text-aceh-ink mb-1">
-              Jumlah Bagian Konten
-            </label>
-            <input
-              id="field-sections"
-              type="number"
-              min="1"
-              max="20"
-              value="3"
-              class="w-full rounded-xl border border-aceh-border px-3.5 py-2.5 text-sm focus:border-aceh-emerald focus:outline-none focus:ring-2 focus:ring-aceh-emerald/15"
-            />
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <div>
-            <label class="block text-xs font-semibold text-aceh-ink mb-1">
-              Lokasi di Banda Aceh
-            </label>
-            <input
-              id="field-location"
-              type="text"
-              value="Banda Aceh, Aceh"
-              class="w-full rounded-xl border border-aceh-border px-3.5 py-2.5 text-sm focus:border-aceh-emerald focus:outline-none focus:ring-2 focus:ring-aceh-emerald/15"
-            />
-          </div>
-
-          <div>
-            <label class="block text-xs font-semibold text-aceh-ink mb-1">
-              Short ID QR
-            </label>
-            <input
-              id="field-shortId"
-              type="text"
-              required
-              placeholder="mta002"
-              class="code-meta w-full rounded-xl border border-aceh-border px-3.5 py-2.5 text-sm focus:border-aceh-emerald focus:outline-none focus:ring-2 focus:ring-aceh-emerald/15"
-            />
-          </div>
-
-          <div>
-            <label class="block text-xs font-semibold text-aceh-ink mb-1">
-              Slug URL (/v/...)
-            </label>
-            <input
-              id="field-slug"
-              type="text"
-              required
-              placeholder="museum-tsunami-aceh"
-              class="code-meta w-full rounded-xl border border-aceh-border px-3.5 py-2.5 text-sm focus:border-aceh-emerald focus:outline-none focus:ring-2 focus:ring-aceh-emerald/15"
-            />
-          </div>
-        </div>
-
-        <div>
-          <label class="block text-xs font-semibold text-aceh-ink mb-1">
-            Deskripsi / Narasi Utama
-          </label>
-          <textarea
-            id="field-description"
-            rows="3"
-            required
-            placeholder="Tuliskan ringkasan sejarah, keunikan, atau cerita destinasi di Banda Aceh..."
-            class="w-full rounded-xl border border-aceh-border px-3.5 py-2.5 text-sm focus:border-aceh-emerald focus:outline-none focus:ring-2 focus:ring-aceh-emerald/15"
-          ></textarea>
-        </div>
-
-        <div>
-          <label class="block text-xs font-semibold text-aceh-ink mb-1">
-            Etika & Adab Peumulia Jamee
-          </label>
-          <input
-            id="field-etiquette"
-            type="text"
-            placeholder="Contoh: Berpakaian sopan & menutup aurat, menjaga ketenangan, serta meminta izin sebelum memotret warga."
-            class="w-full rounded-xl border border-aceh-border px-3.5 py-2.5 text-sm focus:border-aceh-emerald focus:outline-none focus:ring-2 focus:ring-aceh-emerald/15"
-          />
-        </div>
-
-        <div class="flex items-center justify-end gap-2.5 border-t border-aceh-border pt-4">
-          <button
-            type="button"
-            onclick="closeModal('editor-modal')"
-            class="rounded-xl border border-aceh-border bg-white px-4 py-2.5 text-xs font-semibold text-aceh-ink hover:bg-aceh-bg"
-          >
-            Batal
-          </button>
-          <button
-            type="submit"
-            class="inline-flex items-center gap-1.5 rounded-xl bg-aceh-emerald px-5 py-2.5 text-xs font-semibold text-white hover:bg-aceh-emeraldHover"
-          >
-            <i data-lucide="check" class="h-4 w-4"></i>
-            <span>Simpan Destinasi</span>
-          </button>
-        </div>
-      </form>
+<main>
+  <div class="wlc">
+    <div class="ico">✨</div>
+    <div>
+      <h2 id="wt" style="font-size:.92rem">PEUMULIA JAMEE ADAT GEUTANYOE</h2>
+      <p id="wd" style="font-size:.86rem;font-weight:700">Memuliakan tamu adalah adat dan kehormatan kami. Selamat datang di Serambi Mekkah.</p>
     </div>
   </div>
 
-  <!-- Modal: QR Signage -->
-  <div
-    id="qr-modal"
-    class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 p-4 backdrop-blur-[2px]"
-  >
-    <div class="w-full max-w-md rounded-2xl border border-aceh-border bg-white p-6 shadow-xl">
-      <div class="flex items-center justify-between border-b border-aceh-border pb-3 no-print">
-        <div class="flex items-center gap-2">
-          <i data-lucide="qr-code" class="h-5 w-5 text-aceh-emerald"></i>
-          <h2 class="text-base font-extrabold text-aceh-ink">QR Signage Fisik</h2>
-        </div>
-        <button
-          type="button"
-          onclick="closeModal('qr-modal')"
-          class="rounded-lg p-1.5 text-aceh-muted hover:bg-aceh-bg hover:text-aceh-ink"
-        >
-          <i data-lucide="x" class="h-5 w-5"></i>
-        </button>
-      </div>
+  <button class="aud" id="ma" onclick="welcomeAudio()">🎧 Saleum Teuka — Putar Panduan Suara</button>
+  <input class="inp" id="q" oninput="list()" placeholder="Cari Masjid Raya, Tsunami, PLTD Apung, Gunongan...">
+  <div id="ls"></div>
 
-      <div class="mt-5 flex flex-col items-center text-center">
-        <span class="rounded-full bg-aceh-mint px-3 py-1 text-xs font-semibold text-aceh-mintText">
-          A.C.E.H. Heritage Sign
-        </span>
-        <h3 id="qr-title" class="mt-2.5 text-lg font-extrabold text-aceh-ink"></h3>
-        <p id="qr-location" class="text-xs text-aceh-muted"></p>
+  <p style="text-align:center;margin-top:24px;font-weight:900;color:#047857">Teurimong Geunaseh • Thank You</p>
+</main>
 
-        <div class="my-4 rounded-2xl border border-aceh-border bg-aceh-bg p-4">
-          <canvas id="qr-canvas"></canvas>
-        </div>
-
-        <p id="qr-url" class="code-meta break-all rounded-lg bg-[#F1F5F2] px-3 py-1.5 text-xs text-aceh-ink"></p>
-        <p id="qr-scans-text" class="mt-2 text-xs font-semibold text-aceh-emerald"></p>
-      </div>
-
-      <div class="mt-5 grid grid-cols-2 gap-2.5 border-t border-aceh-border pt-4 no-print">
-        <button
-          id="qr-simulate-btn"
-          type="button"
-          class="inline-flex items-center justify-center gap-1.5 rounded-xl border border-aceh-border bg-white px-3.5 py-2.5 text-xs font-semibold text-aceh-ink hover:bg-aceh-bg"
-        >
-          <i data-lucide="scan-line" class="h-4 w-4 text-aceh-emerald"></i>
-          <span>Simulasi +1 Scan</span>
-        </button>
-        <button
-          type="button"
-          onclick="window.print()"
-          class="inline-flex items-center justify-center gap-1.5 rounded-xl bg-aceh-emerald px-3.5 py-2.5 text-xs font-semibold text-white hover:bg-aceh-emeraldHover"
-        >
-          <i data-lucide="printer" class="h-4 w-4"></i>
-          <span>Cetak Plakat</span>
-        </button>
-      </div>
-    </div>
+<div id="mdl" onclick="if(event.target.id==='mdl')closeM()">
+  <div class="box">
+    <button class="cls" onclick="closeM()">✕</button>
+    <div id="mc"></div>
   </div>
+</div>
 
-  <!-- Modal: Preview Wisatawan -->
-  <div
-    id="preview-modal"
-    class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 p-4 backdrop-blur-[2px] no-print"
-  >
-    <div class="max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-2xl border border-aceh-border bg-white p-6 shadow-xl">
-      <div class="flex items-center justify-between border-b border-aceh-border pb-3">
-        <span class="code-meta rounded-full bg-[#F1F5F2] px-3 py-1 text-xs font-medium text-aceh-ink" id="preview-slug-badge"></span>
-        <button
-          type="button"
-          onclick="stopSpeech(); closeModal('preview-modal')"
-          class="rounded-lg p-1.5 text-aceh-muted hover:bg-aceh-bg hover:text-aceh-ink"
-        >
-          <i data-lucide="x" class="h-5 w-5"></i>
-        </button>
-      </div>
+<script>
+let L='id',R=1,F=0;
+const D=[
+{id:'mrb001',cat:'Masjid',icon:'🕌',rate:4.9,open:true,ti:'Masjid Raya Baiturrahman',te:'Baiturrahman Grand Mosque',
+di:'Masjid Raya Baiturrahman merupakan ikon utama Banda Aceh dengan arsitektur megah berdinding putih, kubah hitam, menara tinggi, serta pelataran berpayung. Terbuka 24 jam dengan nuansa tenang dan ikonik di pusat kota.',
+de:'Baiturrahman Grand Mosque is the main icon of Banda Aceh with grand white walls, black domes, tall minarets, and an open courtyard. Open 24 hours in the heart of the city.',
+et_i:'Wisatawan disarankan mengenakan pakaian yang sopan dan menutup aurat sesuai adab setempat, melepas alas kaki sebelum masuk area masjid, dan menjaga ketenangan saat waktu salat.',
+et_e:'Visitors are advised to dress modestly covering aurat, remove footwear before entering the mosque, and maintain quietness during prayer times.'},
 
-      <div class="mt-4">
-        <div class="flex flex-wrap items-center gap-2">
-          <span id="preview-category" class="rounded-full border border-aceh-border bg-aceh-bg px-3 py-1 text-xs font-semibold text-aceh-ink"></span>
-          <span id="preview-location" class="text-xs font-medium text-aceh-muted"></span>
-        </div>
+{id:'mta002',cat:'Museum Sejarah',icon:'🏛️',rate:4.6,open:false,ti:'Museum Tsunami Aceh',te:'Aceh Tsunami Museum',
+di:'Museum Tsunami Aceh menghadirkan ruang edukasi dan memorial gempa serta tsunami 2004 melalui pameran interaktif, lorong refleksi, dan arsitektur simbolis. Umumnya buka Senin–Kamis & Sabtu–Minggu (tutup hari Jumat).',
+de:'Aceh Tsunami Museum offers an educational and memorial space for the 2004 earthquake and tsunami through interactive exhibits and symbolic architecture. Generally open Mon–Thu & Sat–Sun (closed Friday).',
+et_i:'Jaga sikap khidmat dan suara tetap pelan di ruang memorial maupun Lorong Tsunami/Sumur Doa, serta hindari pose swafoto berlebihan.',
+et_e:'Maintain a solemn attitude and quiet voice in the memorial chambers and Tsunami Corridor, and avoid excessive selfie poses.'},
 
-        <h2 id="preview-title" class="mt-2 text-2xl font-extrabold text-aceh-ink"></h2>
-        <p id="preview-subtitle" class="text-sm italic text-aceh-muted"></p>
+{id:'plt003',cat:'Museum',icon:'🚢',rate:4.6,open:true,ti:'Museum PLTD Apung',te:'PLTD Apung Museum',
+di:'Museum PLTD Apung menampilkan kapal pembangkit listrik apung raksasa yang terseret ke daratan akibat tsunami 2004. Pengunjung dapat melihat dek kapal dan area pameran di sekitarnya. Buka setiap hari dengan jeda istirahat siang.',
+de:'PLTD Apung Museum features a massive floating power plant ship swept inland by the 2004 tsunami. Visitors can explore the deck and surrounding exhibition area.',
+et_i:'Patuhi batas pengaman di dek kapal dan area sekitar, tidak membuang sampah sembarangan, serta hormati nilai historis situs.',
+et_e:'Observe safety boundaries on the ship deck, do not litter, and respect the historical value of the site.'},
 
-        <div class="mt-4 rounded-xl border border-aceh-border bg-aceh-bg p-4">
-          <div class="flex items-center justify-between gap-2 mb-2">
-            <span class="text-xs font-bold uppercase tracking-wider text-aceh-emerald">
-              Narasi Audio Wisatawan
-            </span>
-            <button
-              id="preview-audio-btn"
-              type="button"
-              class="inline-flex items-center gap-1.5 rounded-lg bg-aceh-emerald px-3 py-1.5 text-xs font-semibold text-white hover:bg-aceh-emeraldHover"
-            >
-              <i data-lucide="volume-2" class="h-3.5 w-3.5"></i>
-              <span>Putar Narasi</span>
-            </button>
-          </div>
-          <p id="preview-description" class="text-sm leading-relaxed text-aceh-ink"></p>
-        </div>
+{id:'krl004',cat:'Saksi Sejarah',icon:'⛵',rate:4.5,open:true,ti:'Boat di Atas Rumah (Lampulo)',te:'Boat on Roof (Lampulo)',
+di:'Situs bersejarah berupa perahu nelayan yang terdampar di atas atap rumah warga di kawasan Lampulo saat tsunami 2004 dan dipertahankan sebagai saksi sejarah. Buka setiap hari siang hingga sore.',
+de:'A historic fishing boat stranded on top of a house roof in Lampulo during the 2004 tsunami, preserved as a historical witness. Open daily midday to afternoon.',
+et_i:'Karena berada di kawasan permukiman warga Lampulo, jaga ketenangan lingkungan dan utamakan sopan santun kepada penduduk sekitar.',
+et_e:'Located in a residential neighborhood, please keep noise down and respect local residents.'},
 
-        <div class="mt-4 rounded-xl border border-aceh-emerald/20 bg-aceh-mint/50 p-4">
-          <div class="flex items-center gap-1.5 text-xs font-bold text-aceh-mintText mb-1">
-            <i data-lucide="heart-handshake" class="h-4 w-4"></i>
-            <span>Panduan Etika Peumulia Jamee</span>
-          </div>
-          <p id="preview-etiquette" class="text-xs sm:text-sm leading-relaxed text-aceh-ink"></p>
-        </div>
-      </div>
-    </div>
-  </div>
+{id:'gng005',cat:'Taman',icon:'🌳',rate:4.4,open:true,ti:'Taman Putroe Phang & Gunongan',te:'Putroe Phang Park & Gunongan',
+di:'Kompleks taman bersejarah di pusat kota yang menjadi lokasi bangunan cagar budaya Gunongan peninggalan masa Kesultanan Aceh. Suasana rindang, cocok untuk wisata budaya dan fotografi arsitektur.',
+de:'A historic park complex in the city center housing Gunongan, a cultural heritage structure from the Aceh Sultanate era. Shaded and ideal for cultural tourism.',
+et_i:'Jangan memanjat atau mencoret bangunan cagar budaya Gunongan, serta jaga kebersihan area taman.',
+et_e:'Do not climb or write on the Gunongan heritage structure, and keep the park clean.'},
 
-  <script>
-    const STORAGE_KEY = 'aceh_cms_banda_aceh_v1';
+{id:'msa006',cat:'Museum',icon:'🏛️',rate:4.6,open:false,ti:'Museum Aceh',te:'Aceh State Museum',
+di:'Museum Aceh menyimpan beragam koleksi budaya, naskah, perlengkapan adat, dan sejarah masyarakat Aceh dalam bangunan bergaya rumah tradisional. Beroperasi Senin–Kamis & Sabtu–Minggu (tutup Jumat).',
+de:'Aceh State Museum houses cultural collections, manuscripts, traditional tools, and Acehnese history inside a traditional-style building. Open Mon–Thu & Sat–Sun (closed Friday).',
+et_i:'Ikuti aturan museum termasuk larangan menyentuh koleksi tertentu atau menggunakan lampu kilat bila tidak diperkenankan.',
+et_e:'Follow museum rules, including not touching restricted collections or using flash photography.'},
 
-    const DEFAULT_DESTINATIONS = [
-      {
-        id: 'dest-1',
-        title: 'Masjid Raya Baiturrahman',
-        subtitle: 'Baiturrahman Grand Mosque',
-        category: 'Serambi Religi',
-        status: 'Terpublikasi',
-        scans: 184,
-        location: 'Banda Aceh, Aceh',
-        sectionsCount: 4,
-        shortId: 'mrb001',
-        slug: '/v/masjid-raya-baiturrahman',
-        description:
-          'Masjid Raya Baiturrahman merupakan ikon utama Banda Aceh dengan arsitektur megah berdinding putih, kubah hitam, menara menjulang, serta pelataran berpayung yang menjadi pusat ibadah dan wisata religi.',
-        etiquette:
-          'Kenakan busana sopan dan menutup aurat, lepas alas kaki sebelum memasuki area masjid, serta jaga ketenangan terutama saat waktu ibadah.'
-      },
-      {
-        id: 'dest-2',
-        title: 'Museum Tsunami Aceh',
-        subtitle: 'Aceh Tsunami Museum',
-        category: 'Memorial Heritage',
-        status: 'Terpublikasi',
-        scans: 142,
-        location: 'Banda Aceh, Aceh',
-        sectionsCount: 4,
-        shortId: 'mta002',
-        slug: '/v/museum-tsunami-aceh',
-        description:
-          'Museum Tsunami Aceh dirancang sebagai ruang edukasi dan memorial gempa serta tsunami 2004 melalui pameran interaktif, lorong refleksi, dan arsitektur simbolis ketangguhan masyarakat Aceh.',
-        etiquette:
-          'Jaga sikap khidmat dan suara tetap pelan di ruang memorial maupun sumur doa, serta ikuti jalur kunjungan yang tersedia.'
-      },
-      {
-        id: 'dest-3',
-        title: 'PLTD Apung',
-        subtitle: 'PLTD Apung Tsunami Monument',
-        category: 'Saksi Sejarah Tsunami',
-        status: 'Terpublikasi',
-        scans: 96,
-        location: 'Banda Aceh, Aceh',
-        sectionsCount: 3,
-        shortId: 'plt003',
-        slug: '/v/pltd-apung-banda-aceh',
-        description:
-          'Kapal pembangkit listrik apung raksasa seberat ribuan ton yang terseret ke daratan saat tsunami 2004 dan kini ditata sebagai monumen edukasi kebencanaan di tengah kota Banda Aceh.',
-        etiquette:
-          'Patuhi batas pengaman di dek kapal dan area sekitar, tidak membuang sampah sembarangan, serta hormati nilai historis situs.'
-      },
-      {
-        id: 'dest-4',
-        title: 'Kapal di Atas Rumah Lampulo',
-        subtitle: 'Lampulo Boat on Roof Memorial',
-        category: 'Saksi Sejarah Tsunami',
-        status: 'Terpublikasi',
-        scans: 78,
-        location: 'Lampulo, Banda Aceh',
-        sectionsCount: 2,
-        shortId: 'krl004',
-        slug: '/v/kapal-di-atas-rumah-lampulo',
-        description:
-          'Perahu nelayan yang terdampar di atas atap rumah warga di kawasan Lampulo saat tsunami 2004 dan dipertahankan sebagai saksi bisu peristiwa serta solidaritas warga.',
-        etiquette:
-          'Karena berada di kawasan permukiman warga Lampulo, jaga ketenangan lingkungan dan utamakan sopan santun kepada penduduk sekitar.'
-      },
-      {
-        id: 'dest-5',
-        title: 'Pantai Ulee Lheue',
-        subtitle: 'Ulee Lheue Beach',
-        category: 'Pesisir Kota',
-        status: 'Terpublikasi',
-        scans: 115,
-        location: 'Meuraxa, Banda Aceh',
-        sectionsCount: 3,
-        shortId: 'pul005',
-        slug: '/v/pantai-ulee-lheue',
-        description:
-          'Pantai Ulee Lheue terletak di Kecamatan Meuraxa dan menjadi destinasi pesisir terdekat dari pusat Banda Aceh untuk menikmati angin laut, panorama senja, serta kuliner lokal.',
-        etiquette:
-          'Berpakaian sopan sesuai norma adat Aceh, perhatikan kondisi ombak dan keselamatan pantai, serta jaga kebersihan garis pantai.'
-      },
-      {
-        id: 'dest-6',
-        title: 'Gunongan',
-        subtitle: 'Taman Putroe Phang & Gunongan',
-        category: 'Warisan Kesultanan',
-        status: 'Terpublikasi',
-        scans: 89,
-        location: 'Sukaramai, Banda Aceh',
-        sectionsCount: 3,
-        shortId: 'gng006',
-        slug: '/v/gunongan-banda-aceh',
-        description:
-          'Gunongan merupakan bangunan cagar budaya berciri khas putih di kawasan Taman Putroe Phang yang menjadi peninggalan bersejarah masa Kesultanan Aceh.',
-        etiquette:
-          'Jangan memanjat atau mencoret struktur cagar budaya, jaga kebersihan taman, dan bersikap tertib selama berada di kawasan.'
-      },
-      {
-        id: 'dest-7',
-        title: 'Museum Aceh',
-        subtitle: 'Aceh State Museum',
-        category: 'Budaya & Adat',
-        status: 'Terpublikasi',
-        scans: 73,
-        location: 'Banda Aceh, Aceh',
-        sectionsCount: 4,
-        shortId: 'msa007',
-        slug: '/v/museum-aceh',
-        description:
-          'Museum Aceh menyimpan beragam koleksi budaya, naskah kuno, perlengkapan adat, dan sejarah masyarakat Aceh dalam bangunan berarsitektur tradisional.',
-        etiquette:
-          'Ikuti aturan museum termasuk larangan menyentuh koleksi tertentu atau menggunakan lampu kilat bila tidak diperkenankan.'
-      },
-      {
-        id: 'dest-8',
-        title: 'Kerkhof Peucut',
-        subtitle: 'Peucut Historical Memorial',
-        category: 'Situs Sejarah',
-        status: 'Terpublikasi',
-        scans: 54,
-        location: 'Peucut, Banda Aceh',
-        sectionsCount: 2,
-        shortId: 'khp008',
-        slug: '/v/kerkhof-peucut',
-        description:
-          'Kerkhof Peucut merupakan kompleks pemakaman bersejarah yang berkaitan dengan catatan masa lalu dan peperangan di Aceh, menghadirkan suasana hening serta reflektif.',
-        etiquette:
-          'Jaga ketenangan dan sikap hormat di area pemakaman bersejarah serta tidak merusak nisan maupun tanaman di sekitarnya.'
-      }
-    ];
+{id:'khp007',cat:'Pemakaman Militer',icon:'🪦',rate:4.5,open:true,ti:'Kerkhoff Poetjoet',te:'Kerkhof Peucut',
+di:'Kerkhoff Poetjoet (Kerkhof Peucut) adalah kompleks makam bersejarah yang berkaitan dengan catatan masa lalu dan peperangan di Aceh. Suasana tenang dan reflektif di kawasan Peucut, Baiturrahman.',
+de:'Kerkhof Peucut is a historic cemetery complex related to Aceh’s past conflicts, offering a quiet and reflective atmosphere in Peucut.',
+et_i:'Jaga ketenangan dan sikap hormat di area pemakaman bersejarah serta tidak merusak nisan maupun tanaman di sekitarnya.',
+et_e:'Maintain quietness and respect in the historic cemetery, and do not damage gravestones or plants.'},
 
-    let destinations = loadDestinations();
-    let activeQrId = null;
+{id:'pul008',cat:'Wisata Pantai',icon:'🌊',rate:4.4,open:true,ti:'Pantai Ulee Lheue',te:'Ulee Lheue Beach',
+di:'Pantai Ulee Lheue terletak di Kecamatan Meuraxa dan menjadi pantai terdekat dari pusat Banda Aceh untuk menikmati angin laut serta pemandangan matahari terbenam. Dekat dengan spot kuliner lokal.',
+de:'Ulee Lheue Beach in Meuraxa District is the closest beach to central Banda Aceh for sea breeze, sunset views, and local street food.',
+et_i:'Berpakaian sopan sesuai norma adat Aceh, perhatikan keselamatan ombak, dan jaga kebersihan pantai.',
+et_e:'Dress modestly according to Acehnese norms, mind wave safety, and keep the beach clean.'}
+];
 
-    function loadDestinations() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
-        }
-      } catch (e) {
-        console.warn('Gagal membaca localStorage:', e);
-      }
-      return JSON.parse(JSON.stringify(DEFAULT_DESTINATIONS));
-    }
+const H={
+id:{wt:'PEUMULIA JAMEE ADAT GEUTANYOE',wd:'Memuliakan tamu adalah adat dan kehormatan kami. Selamat datang di Serambi Mekkah.',ma:'🎧 Saleum Teuka — Putar Panduan Suara',ph:'Cari Masjid Raya, Tsunami, PLTD Apung, Gunongan...',rd:'🔊 Bacakan Teks',tn:'🔊 Tersedia narasi suara otomatis (Text-to-Speech)',op:'Buka',cl:'Tutup',et:'Etika & Adab Peumulia Jamee'},
+en:{wt:'ACEHNESE HOSPITALITY HERITAGE',wd:'Honoring guests is our sacred tradition. Welcome to the Serambi Mekkah.',ma:'🎧 Welcome — Start Audio Guide',ph:'Search Baiturrahman, Tsunami, PLTD Apung...',rd:'🔊 Read Aloud',tn:'🔊 Automated Text-to-Speech reader available',op:'Open',cl:'Closed',et:'Etiquette & Guidelines'}
+};
 
-    function saveToStorage() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(destinations));
-      } catch (e) {
-        console.warn('Gagal menyimpan ke localStorage:', e);
-      }
-    }
+function lang(l){L=l;bi.classList.toggle('on',l==='id');be.classList.toggle('on',l==='en');wt.innerText=H[l].wt;wd.innerText=H[l].wd;ma.innerText=H[l].ma;q.placeholder=H[l].ph;list()}
+function theme(m){document.body.classList.toggle('dk',m==='dark');tl.classList.toggle('th',m==='light');td.classList.toggle('th',m==='dark')}
+function font(){F=(F+1)%3;document.body.classList.remove('lg','xl');bf.innerText=['T A (Normal)','T A (Besar)','T A (Ekstra)'][F];if(F===1)document.body.classList.add('lg');if(F===2)document.body.classList.add('xl')}
 
-    function restoreDefaultData() {
-      destinations = JSON.parse(JSON.stringify(DEFAULT_DESTINATIONS));
-      saveToStorage();
-      renderDestinations();
-    }
+function list(){
+  const s=q.value.toLowerCase();
+  ls.innerHTML='';
+  D.filter(d=>(L==='id'?d.ti:d.te).toLowerCase().includes(s)||d.cat.toLowerCase().includes(s)||d.di.toLowerCase().includes(s)).forEach(d=>{
+    const c=document.createElement('div');
+    c.className='card';
+    c.onclick=()=>openD(d.id);
+    c.innerHTML=`<div class="row"><span class="tag">${d.icon} ${d.cat}</span><span class="rate">★ ${d.rate}</span><span class="st ${d.open?'':'cl'}">${d.open?H[L].op:H[L].cl}</span></div><h3>${L==='id'?d.ti:d.te}</h3><p>${L==='id'?d.di:d.de}</p>`;
+    ls.appendChild(c);
+  });
+}
 
-    function setStatusFilter(status) {
-      const select = document.getElementById('status-filter');
-      select.value = status;
-      renderDestinations();
-    }
-
-    function resetFiltersAndGoHome() {
-      document.getElementById('search-input').value = '';
-      document.getElementById('status-filter').value = 'all';
-      renderDestinations();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function escapeHtml(str) {
-      return String(str || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#039;');
-    }
-
-    function renderDestinations() {
-      const query = (document.getElementById('search-input').value || '').trim().toLowerCase();
-      const statusFilter = document.getElementById('status-filter').value;
-      const listEl = document.getElementById('destinations-list');
-      const emptyEl = document.getElementById('empty-state');
-      const summaryEl = document.getElementById('stats-summary');
-
-      const totalScans = destinations.reduce((acc, item) => acc + (Number(item.scans) || 0), 0);
-      const publishedCount = destinations.filter((item) => item.status === 'Terpublikasi').length;
-      summaryEl.textContent = `${publishedCount}/${destinations.length} terpublikasi • ${totalScans} total scan`;
-
-      const filtered = destinations.filter((item) => {
-        const matchesStatus = statusFilter === 'all' || item.status === statusFilter;
-        const haystack = [
-          item.title,
-          item.subtitle,
-          item.category,
-          item.location,
-          item.shortId,
-          item.slug,
-          item.description
-        ]
-          .join(' ')
-          .toLowerCase();
-        const matchesQuery = !query || haystack.includes(query);
-        return matchesStatus && matchesQuery;
-      });
-
-      if (filtered.length === 0) {
-        listEl.innerHTML = '';
-        emptyEl.classList.remove('hidden');
-        lucide.createIcons();
-        return;
-      }
-
-      emptyEl.classList.add('hidden');
-
-      listEl.innerHTML = filtered
-        .map((item) => {
-          const isPublished = item.status === 'Terpublikasi';
-          const statusBadgeClass = isPublished
-            ? 'bg-aceh-mint text-aceh-mintText'
-            : 'bg-amber-100 text-amber-800';
-          const nextStatusLabel = isPublished ? 'Jadikan Draf' : 'Publikasikan';
-
-          return `
-            <article class="rounded-2xl border border-aceh-border bg-white p-5 sm:p-6 shadow-[0_1px_3px_rgba(17,24,21,0.04)] transition hover:border-aceh-emerald/35">
-              <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight text-aceh-ink">
-                ${escapeHtml(item.title)}
-              </h2>
-              ${
-                item.subtitle
-                  ? `<p class="mt-0.5 text-sm italic text-aceh-muted">(${escapeHtml(item.subtitle)})</p>`
-                  : ''
-              }
-
-              <!-- Pills Row 1: Category & Status -->
-              <div class="mt-3.5 flex flex-wrap items-center gap-2">
-                <span class="inline-flex items-center gap-1.5 rounded-full border border-aceh-border bg-aceh-bg px-3 py-1 text-xs font-semibold text-aceh-ink">
-                  <i data-lucide="landmark" class="h-3.5 w-3.5 text-aceh-muted"></i>
-                  <span>${escapeHtml(item.category)}</span>
-                </span>
-                <span class="inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold ${statusBadgeClass}">
-                  ${escapeHtml(item.status)}
-                </span>
-              </div>
-
-              <!-- Pills Row 2: Scan Counter -->
-              <div class="mt-2.5">
-                <span class="inline-flex items-center gap-1.5 rounded-full border border-aceh-border bg-white px-3 py-1 text-xs font-semibold text-aceh-ink">
-                  <i data-lucide="qr-code" class="h-3.5 w-3.5 text-aceh-ink"></i>
-                  <span class="code-meta">${Number(item.scans) || 0}</span>
-                  <span>scan</span>
-                </span>
-              </div>
-
-              <!-- Location & Content Sections -->
-              <div class="mt-4 flex flex-wrap items-center gap-x-5 gap-y-1.5 text-sm text-aceh-muted">
-                <span class="inline-flex items-center gap-1.5">
-                  <i data-lucide="map-pin" class="h-4 w-4 text-aceh-muted"></i>
-                  <span>${escapeHtml(item.location)}</span>
-                </span>
-                <span class="inline-flex items-center gap-1.5">
-                  <i data-lucide="layers" class="h-4 w-4 text-aceh-muted"></i>
-                  <span>${Number(item.sectionsCount) || 1} Bagian Konten</span>
-                </span>
-              </div>
-
-              <!-- Technical Metadata -->
-              <div class="mt-3.5 space-y-1 text-xs sm:text-[13px] text-aceh-muted">
-                <div>
-                  <span>Short ID:</span>
-                  <span class="code-meta font-semibold text-aceh-ink">${escapeHtml(item.shortId)}</span>
-                  <span class="code-meta text-aceh-muted">(/q/${escapeHtml(item.shortId)})</span>
-                </div>
-                <div>
-                  <span>Slug:</span>
-                  <span class="code-meta text-aceh-ink">${escapeHtml(item.slug)}</span>
-                </div>
-              </div>
-
-              <!-- Excerpt -->
-              <p class="mt-3.5 line-clamp-2 text-sm leading-relaxed text-aceh-ink/90">
-                ${escapeHtml(item.description)}
-              </p>
-
-              <!-- Action Buttons -->
-              <div class="mt-5 flex flex-wrap items-center gap-2.5 pt-1">
-                <button
-                  type="button"
-                  onclick="openEditModal('${item.id}')"
-                  class="inline-flex items-center gap-2 rounded-xl bg-aceh-emerald px-4 py-2.5 text-xs sm:text-sm font-semibold text-white hover:bg-aceh-emeraldHover transition"
-                >
-                  <i data-lucide="square-pen" class="h-4 w-4"></i>
-                  <span>Edit Konten</span>
-                </button>
-
-                <button
-                  type="button"
-                  onclick="openQrModal('${item.id}')"
-                  class="inline-flex items-center gap-2 rounded-xl border border-aceh-border bg-white px-4 py-2.5 text-xs sm:text-sm font-semibold text-aceh-ink hover:bg-aceh-bg transition"
-                >
-                  <i data-lucide="qr-code" class="h-4 w-4 text-aceh-ink"></i>
-                  <span>QR Signage</span>
-                </button>
-
-                <button
-                  type="button"
-                  onclick="openPreviewModal('${item.id}')"
-                  class="inline-flex items-center gap-2 rounded-xl border border-aceh-border bg-white px-4 py-2.5 text-xs sm:text-sm font-semibold text-aceh-ink hover:bg-aceh-bg transition"
-                >
-                  <i data-lucide="external-link" class="h-4 w-4 text-aceh-ink"></i>
-                  <span>Preview</span>
-                </button>
-
-                <button
-                  type="button"
-                  onclick="toggleStatus('${item.id}')"
-                  class="inline-flex items-center gap-2 rounded-xl bg-[#ECEFED] px-4 py-2.5 text-xs sm:text-sm font-semibold text-aceh-ink hover:bg-[#E0E6E2] transition"
-                >
-                  <i data-lucide="clock" class="h-4 w-4 text-aceh-ink"></i>
-                  <span>${nextStatusLabel}</span>
-                </button>
+function openD(id){
+  const d=D.find(x=>x.id===id);
+  const title=L==='id'?d.ti:d.te;
+  const desc=L==='id'?d.di:d.de;
+  const et=L==='id'?d.et_i:d.et_e;
+  mc.innerHTML=`
+    <div class="imgbox">${d.icon}</div>
+    <div class="row"><span class="tag">${d.cat}</span><span class="rate">★ ${d.rate}</span><span class="st ${d.open?'':'cl'}">${d.open?H[L].op:H[L].cl}</span></div>
+    <h2 style="font-size:1.4rem;font-weight:900;margin:6px 0 10px">${title}</h2>
+    <p style="margin-bottom:12px;font-size:.95rem">${desc}</p>
+    <div class="rl">
+      <div style="font-size:.78rem;font-weight
