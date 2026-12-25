@@ -26,7 +26,7 @@ input,select{padding:10px 12px;border-radius:10px;border:1.5px solid var(--bd);b
 .tools input{flex:1;min-width:160px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
 .card{background:var(--cd);border:1.5px solid var(--bd);border-radius:16px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column}
-.card img{width:100%;height:150px;object-fit:cover;background:#cbd5e1}
+.card img{width:100%;height:155px;object-fit:cover;background:#cbd5e1}
 .cbody{padding:14px;display:flex;flex-direction:column;gap:6px;flex:1}
 .row{display:flex;justify-content:space-between;align-items:center;font-size:.78rem}
 .pill{background:#d1fae5;color:#065f46;padding:3px 9px;border-radius:99px;font-weight:800}
@@ -43,6 +43,9 @@ input,select{padding:10px 12px;border-radius:10px;border:1.5px solid var(--bd);b
 .tts{background:rgba(0,0,0,.05);border:1px solid var(--bd);border-radius:10px;padding:10px;margin-top:10px}
 .rd{background:#065f46;color:#fff;border:0;border-radius:8px;padding:9px 14px;font-weight:800;cursor:pointer}
 .sp{background:var(--cd);color:var(--tx);border:1.5px solid var(--bd);border-radius:8px;padding:8px 12px;font-weight:800;cursor:pointer;margin-left:6px}
+.pick{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.pick img{width:100%;height:64px;object-fit:cover;border-radius:8px;cursor:pointer;border:2px solid transparent}
+.pick img:hover{border-color:#047857}
 footer{text-align:center;margin-top:28px;padding-top:16px;border-top:1.5px solid var(--bd);font-size:.83rem;color:var(--mt)}
 </style>
 </head>
@@ -100,42 +103,63 @@ footer{text-align:center;margin-top:28px;padding-top:16px;border-top:1.5px solid
 </div>
 
 <script>
-let L='id',R=1,F=0,cur=null;
+let L='id',R=1,F=0,cur=null,IMGS=[];
+const PHOTO_MAP=JSON.parse(localStorage.getItem('aceh_photo_map')||'{}');
 const D=[
-{id:'mrb001',cat:'Religi',ti:'Masjid Raya Baiturrahman',te:'Baiturrahman Grand Mosque',rate:'4.9',st:'Buka 24 Jam',img:'https://images.unsplash.com/photo-1564769625905-50e93615e769?auto=format&fit=crop&w=800&q=80',di:'Ikon utama Banda Aceh dengan arsitektur megah berdinding putih, kubah hitam, menara tinggi, serta pelataran berpayung.',de:'Main icon of Banda Aceh with white walls, black domes, and tall minarets.',et_i:'Kenakan pakaian sopan dan menutup aurat, lepas alas kaki sebelum masuk area masjid, serta jaga ketenangan saat ibadah.',et_e:'Dress modestly, remove footwear before entering, and maintain quietness during prayers.'},
-{id:'mta002',cat:'Sejarah',ti:'Museum Tsunami Aceh',te:'Aceh Tsunami Museum',rate:'4.6',st:'09.00 - 16.00',img:'https://images.unsplash.com/photo-1544027993-37dbfe43562a?auto=format&fit=crop&w=800&q=80',di:'Ruang edukasi dan memorial gempa serta tsunami 2004 melalui pameran interaktif dan lorong refleksi.',de:'Educational memorial of the 2004 tsunami with interactive exhibits and reflection corridor.',et_i:'Jaga sikap khidmat dan suara tetap pelan di ruang memorial maupun sumur doa.',et_e:'Maintain solemn attitude and keep voices low in memorial areas.'},
-{id:'plt003',cat:'Museum',ti:'Museum PLTD Apung',te:'PLTD Apung Monument',rate:'4.6',st:'09.00 - 17.00',img:'https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=800&q=80',di:'Kapal pembangkit listrik apung raksasa yang terseret ke daratan akibat tsunami 2004.',de:'Giant floating power plant ship swept inland by the 2004 tsunami.',et_i:'Patuhi batas pengaman di dek kapal, tidak membuang sampah, dan hormati situs sejarah.',et_e:'Follow safety boundaries on deck, do not litter, and respect the historic site.'},
-{id:'krl004',cat:'Sejarah',ti:'Boat di Atas Rumah Lampulo',te:'Lampulo Boat on Roof',rate:'4.5',st:'Siang - 18.00',img:'https://images.unsplash.com/photo-1518684079-3c830dcef090?auto=format&fit=crop&w=800&q=80',di:'Perahu nelayan yang terdampar di atas atap rumah warga kawasan Lampulo saat tsunami 2004.',de:'Fishing boat stranded on a residential roof in Lampulo during the 2004 tsunami.',et_i:'Berada di kawasan permukiman warga, jaga ketenangan lingkungan dan sopan santun.',et_e:'Located in a residential area; keep noise down and respect residents.'},
-{id:'gng005',cat:'Sejarah',ti:'Taman Putroe Phang (Gunongan)',te:'Gunongan Historical Park',rate:'4.4',st:'08.00 - 18.00',img:'https://images.unsplash.com/photo-1584551246679-0daf3d275d0f?auto=format&fit=crop&w=800&q=80',di:'Kompleks taman bersejarah di pusat kota dengan bangunan cagar budaya Gunongan peninggalan Kesultanan Aceh.',de:'Historic park in downtown Banda Aceh featuring Gunongan heritage structure.',et_i:'Jangan memanjat atau mencoret bangunan cagar budaya dan jaga kebersihan taman.',et_e:'Do not climb or deface heritage structures and keep the park clean.'},
-{id:'msa006',cat:'Museum',ti:'Museum Aceh',te:'Aceh State Museum',rate:'4.6',st:'09.00 - 16.00',img:'https://images.unsplash.com/photo-1565060169194-19fabf63012c?auto=format&fit=crop&w=800&q=80',di:'Menyimpan beragam koleksi budaya, naskah kuno, perlengkapan adat, dan sejarah masyarakat Aceh.',de:'Houses cultural collections, ancient manuscripts, traditional tools, and Acehnese history.',et_i:'Ikuti aturan museum, jangan menyentuh koleksi, dan hindari lampu kilat bila dilarang.',et_e:'Follow museum rules, do not touch artifacts, and avoid flash if restricted.'},
-{id:'khp007',cat:'Sejarah',ti:'Kerkhoff Poetjoet (Peucut)',te:'Kerkhof Peucut Memorial',rate:'4.5',st:'08.00 - 17.00',img:'https://images.unsplash.com/photo-1519817650390-64a93db51149?auto=format&fit=crop&w=800&q=80',di:'Kompleks pemakaman bersejarah yang berkaitan dengan catatan masa lalu dan peperangan di Aceh.',de:'Historic military cemetery linked to Aceh past conflicts.',et_i:'Jaga ketenangan dan sikap hormat di area pemakaman serta tidak merusak nisan.',et_e:'Maintain quiet and respectful conduct in the cemetery.'},
-{id:'pul008',cat:'Pantai',ti:'Pantai Ulee Lheue',te:'Ulee Lheue Beach',rate:'4.4',st:'06.00 - 18.00',img:'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80',di:'Pantai terdekat dari pusat Banda Aceh di Kecamatan Meuraxa untuk menikmati angin laut dan senja.',de:'Nearest beach to central Banda Aceh in Meuraxa District for sea breeze and sunset.',et_i:'Berpakaian sopan sesuai adat Aceh, perhatikan keselamatan ombak, dan jaga kebersihan pantai.',et_e:'Dress modestly, mind wave safety, and keep the beach clean.'}
+{id:'mrb001',cat:'Religi',ti:'Masjid Raya Baiturrahman',te:'Baiturrahman Grand Mosque',rate:'4.9',st:'Buka 24 Jam',di:'Ikon utama Banda Aceh dengan arsitektur megah berdinding putih, kubah hitam, menara tinggi, serta pelataran berpayung.',de:'Main icon of Banda Aceh with white walls, black domes, and tall minarets.',et_i:'Kenakan pakaian sopan dan menutup aurat, lepas alas kaki sebelum masuk area masjid, serta jaga ketenangan saat ibadah.',et_e:'Dress modestly, remove footwear before entering, and maintain quietness during prayers.'},
+{id:'mta002',cat:'Sejarah',ti:'Museum Tsunami Aceh',te:'Aceh Tsunami Museum',rate:'4.6',st:'09.00 - 16.00',di:'Ruang edukasi dan memorial gempa serta tsunami 2004 melalui pameran interaktif dan lorong refleksi.',de:'Educational memorial of the 2004 tsunami with interactive exhibits and reflection corridor.',et_i:'Jaga sikap khidmat dan suara tetap pelan di ruang memorial maupun sumur doa.',et_e:'Maintain solemn attitude and keep voices low in memorial areas.'},
+{id:'plt003',cat:'Museum',ti:'Museum PLTD Apung',te:'PLTD Apung Monument',rate:'4.6',st:'09.00 - 17.00',di:'Kapal pembangkit listrik apung raksasa yang terseret ke daratan akibat tsunami 2004.',de:'Giant floating power plant ship swept inland by the 2004 tsunami.',et_i:'Patuhi batas pengaman di dek kapal, tidak membuang sampah, dan hormati situs sejarah.',et_e:'Follow safety boundaries on deck, do not litter, and respect the historic site.'},
+{id:'krl004',cat:'Sejarah',ti:'Boat di Atas Rumah Lampulo',te:'Lampulo Boat on Roof',rate:'4.5',st:'Siang - 18.00',di:'Perahu nelayan yang terdampar di atas atap rumah warga kawasan Lampulo saat tsunami 2004.',de:'Fishing boat stranded on a residential roof in Lampulo during the 2004 tsunami.',et_i:'Berada di kawasan permukiman warga, jaga ketenangan lingkungan dan sopan santun.',et_e:'Located in a residential area; keep noise down and respect residents.'},
+{id:'gng005',cat:'Sejarah',ti:'Taman Putroe Phang (Gunongan)',te:'Gunongan Historical Park',rate:'4.4',st:'08.00 - 18.00',di:'Kompleks taman bersejarah di pusat kota dengan bangunan cagar budaya Gunongan peninggalan Kesultanan Aceh.',de:'Historic park in downtown Banda Aceh featuring Gunongan heritage structure.',et_i:'Jangan memanjat atau mencoret bangunan cagar budaya dan jaga kebersihan taman.',et_e:'Do not climb or deface heritage structures and keep the park clean.'},
+{id:'msa006',cat:'Museum',ti:'Museum Aceh',te:'Aceh State Museum',rate:'4.6',st:'09.00 - 16.00',di:'Menyimpan beragam koleksi budaya, naskah kuno, perlengkapan adat, dan sejarah masyarakat Aceh.',de:'Houses cultural collections, ancient manuscripts, traditional tools, and Acehnese history.',et_i:'Ikuti aturan museum, jangan menyentuh koleksi, dan hindari lampu kilat bila dilarang.',et_e:'Follow museum rules, do not touch artifacts, and avoid flash if restricted.'},
+{id:'khp007',cat:'Sejarah',ti:'Kerkhoff Poetjoet (Peucut)',te:'Kerkhof Peucut Memorial',rate:'4.5',st:'08.00 - 17.00',di:'Kompleks pemakaman bersejarah yang berkaitan dengan catatan masa lalu dan peperangan di Aceh.',de:'Historic military cemetery linked to Aceh past conflicts.',et_i:'Jaga ketenangan dan sikap hormat di area pemakaman serta tidak merusak nisan.',et_e:'Maintain quiet and respectful conduct in the cemetery.'},
+{id:'pul008',cat:'Pantai',ti:'Pantai Ulee Lheue',te:'Ulee Lheue Beach',rate:'4.4',st:'06.00 - 18.00',di:'Pantai terdekat dari pusat Banda Aceh di Kecamatan Meuraxa untuk menikmati angin laut dan senja.',de:'Nearest beach to central Banda Aceh in Meuraxa District for sea breeze and sunset.',et_i:'Berpakaian sopan sesuai adat Aceh, perhatikan keselamatan ombak, dan jaga kebersihan pantai.',et_e:'Dress modestly, mind wave safety, and keep the beach clean.'}
 ];
-const H={id:{wt:'PEUMULIA JAMEE ADAT GEUTANYOE',wd:'Memuliakan tamu adalah adat dan kehormatan kami. Selamat datang di Serambi Mekkah.',ma:'🎧 Saleum Teuka — Putar Panduan Suara',rd:'🔊 Bacakan Teks',et:'Panduan Etika Peumulia Jamee'},en:{wt:'ACEHNESE HOSPITALITY HERITAGE',wd:'Honoring guests is our sacred tradition. Welcome to the Serambi Mekkah.',ma:'🎧 Welcome — Start Audio Guide',rd:'🔊 Read Aloud',et:'Peumulia Jamee Etiquette Guide'}};
+const H={id:{wt:'PEUMULIA JAMEE ADAT GEUTANYOE',wd:'Memuliakan tamu adalah adat dan kehormatan kami. Selamat datang di Serambi Mekkah.',ma:'🎧 Saleum Teuka — Putar Panduan Suara',rd:'🔊 Bacakan Teks',et:'Panduan Etika Peumulia Jamee',ch:'🖼️ Ganti Foto'},en:{wt:'ACEHNESE HOSPITALITY HERITAGE',wd:'Honoring guests is our sacred tradition. Welcome to the Serambi Mekkah.',ma:'🎧 Welcome — Start Audio Guide',rd:'🔊 Read Aloud',et:'Peumulia Jamee Etiquette Guide',ch:'🖼️ Change Photo'}};
+function getImg(d,i){
+  if(PHOTO_MAP[d.id])return './'+PHOTO_MAP[d.id];
+  if(IMGS[i])return './'+IMGS[i];
+  return '';
+}
+async function loadPhotos(){
+  try{
+    const res=await fetch('https://api.github.com/repos/vionalisva-star/ACEH-GUIDE/contents');
+    const files=await res.json();
+    IMGS=files.filter(f=>/\.(jpg|jpeg|png|webp)$/i.test(f.name)).map(f=>f.name).sort();
+  }catch(e){}
+  renderList();
+}
 function setLang(l){L=l;document.getElementById('bi').classList.toggle('on',l==='id');document.getElementById('be').classList.toggle('on',l==='en');document.getElementById('wt').innerText=H[l].wt;document.getElementById('wd').innerText=H[l].wd;document.getElementById('ma').innerText=H[l].ma;renderList()}
 function setTheme(m){document.body.classList.toggle('dk',m==='dark');document.getElementById('tl').classList.toggle('th',m==='light');document.getElementById('td').classList.toggle('th',m==='dark')}
 function cycleFont(){F=(F+1)%3;document.body.classList.remove('lg','xl');document.getElementById('bf').innerText=['T A (Normal)','T A (Besar)','T A (Ekstra)'][F];if(F===1)document.body.classList.add('lg');if(F===2)document.body.classList.add('xl')}
 function renderList(){
   const s=document.getElementById('q').value.toLowerCase(),c=document.getElementById('cat').value,ls=document.getElementById('ls');
   ls.innerHTML='';
-  D.filter(d=>(c==='all'||d.cat===c)&&((L==='id'?d.ti:d.te).toLowerCase().includes(s)||d.cat.toLowerCase().includes(s))).forEach(d=>{
+  D.filter(d=>(c==='all'||d.cat===c)&&((L==='id'?d.ti:d.te).toLowerCase().includes(s)||d.cat.toLowerCase().includes(s))).forEach((d,i)=>{
+    const img=getImg(d,i);
     const el=document.createElement('div');el.className='card';el.onclick=()=>openD(d.id);
-    el.innerHTML='<img src="'+d.img+'" alt="'+d.ti+'"><div class="cbody"><div class="row"><span class="pill">'+d.cat+'</span><span class="rate">★ '+d.rate+'</span></div><h3>'+(L==='id'?d.ti:d.te)+'</h3><p>'+(L==='id'?d.di:d.de)+'</p><div class="meta">🕒 '+d.st+'</div></div>';
+    el.innerHTML=(img?'<img src="'+img+'" alt="'+d.ti+'">':'')+'<div class="cbody"><div class="row"><span class="pill">'+d.cat+'</span><span class="rate">★ '+d.rate+'</span></div><h3>'+(L==='id'?d.ti:d.te)+'</h3><p>'+(L==='id'?d.di:d.de)+'</p><div class="meta">🕒 '+d.st+'</div></div>';
     ls.appendChild(el);
   });
 }
 function openD(id){
   cur=D.find(x=>x.id===id);
+  const idx=D.indexOf(cur),img=getImg(cur,idx);
   const ti=L==='id'?cur.ti:cur.te,di=L==='id'?cur.di:cur.de,et=L==='id'?cur.et_i:cur.et_e;
-  document.getElementById('mc').innerHTML='<span class="pill">'+cur.cat+' • ★ '+cur.rate+'</span><h2 style="margin:8px 0 4px;font-weight:900">'+ti+'</h2><p style="color:var(--mt);font-size:.88rem">🕒 '+cur.st+' • 📍 Banda Aceh</p><img class="hero" src="'+cur.img+'"><p>'+di+'</p><div class="sec"><strong>'+H[L].et+'</strong><p style="margin-top:6px;font-size:.92rem">'+et+'</p><div class="tts"><button class="rd" onclick="speakCur()">'+H[L].rd+'</button><button class="sp" onclick="rate(this)">'+R+'x</button></div></div>';
+  let pickHtml='';
+  if(IMGS.length){
+    pickHtml='<div style="margin-top:8px"><div style="font-size:.78rem;font-weight:800">'+H[L].ch+':</div><div class="pick">'+IMGS.map(n=>'<img src="./'+n+'" onclick="setPhoto(\''+cur.id+'\',\''+n+'\')">').join('')+'</div></div>';
+  }
+  document.getElementById('mc').innerHTML='<span class="pill">'+cur.cat+' • ★ '+cur.rate+'</span><h2 style="margin:8px 0 4px;font-weight:900">'+ti+'</h2><p style="color:var(--mt);font-size:.88rem">🕒 '+cur.st+' • 📍 Banda Aceh</p>'+(img?'<img class="hero" src="'+img+'">':'')+'<p>'+di+'</p><div class="sec"><strong>'+H[L].et+'</strong><p style="margin-top:6px;font-size:.92rem">'+et+'</p><div class="tts"><button class="rd" onclick="speakCur()">'+H[L].rd+'</button><button class="sp" onclick="rate(this)">'+R+'x</button></div></div>'+pickHtml;
   document.getElementById('mdl').classList.add('op');
 }
+function setPhoto(id,name){PHOTO_MAP[id]=name;localStorage.setItem('aceh_photo_map',JSON.stringify(PHOTO_MAP));renderList();openD(id)}
 function closeM(){document.getElementById('mdl').classList.remove('op');if('speechSynthesis' in window)speechSynthesis.cancel()}
 function rate(b){R=R===1?1.25:(R===1.25?1.5:1);document.querySelectorAll('.sp').forEach(x=>x.innerText=R+'x')}
 function speak(t){if(!('speechSynthesis' in window))return alert('Browser tidak mendukung suara');speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=L==='id'?'id-ID':'en-US';u.rate=R;speechSynthesis.speak(u)}
 function speakCur(){if(!cur)return;const ti=L==='id'?cur.ti:cur.te,di=L==='id'?cur.di:cur.de,et=L==='id'?cur.et_i:cur.et_e;speak(ti+'. '+di+'. '+et)}
 function welcomeAudio(){speak(H[L].wt+'. '+H[L].wd)}
-renderList();
+loadPhotos();
 </script>
 </body>
 </html>
