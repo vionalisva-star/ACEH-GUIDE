@@ -3,55 +3,96 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>A.C.E.H. — Destinasi Banda Aceh</title>
+<title>A.C.E.H. — Panduan Wisata & Etika Banda Aceh</title>
 <style>
-:root{--bg:#f7f9f7;--tx:#111815;--cd:#fff;--bd:#dbe4df;--mt:#526059;--fs:1}
-body.dk{--bg:#0f172a;--tx:#f8fafc;--cd:#1e293b;--bd:#334155;--mt:#cbd5e1}
+:root{--bg:#f8faf9;--tx:#111815;--cd:#fff;--bd:#dbe4df;--mt:#526059;--em:#0a5c3b;--mn:#d6f5e3;--mnt:#0b6b3a;--fs:1}
+body.dk{--bg:#0f172a;--tx:#f8fafc;--cd:#1e293b;--bd:#334155;--mt:#cbd5e1;--mn:#064e3b;--mnt:#a7f3d0}
+body.hc{--bg:#111;--tx:#fff;--cd:#222;--bd:#555;--mt:#ddd;--mn:#f59e0b;--mnt:#000}
 body.lg{--fs:1.15} body.xl{--fs:1.3}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:system-ui,sans-serif;background:var(--bg);color:var(--tx);font-size:calc(16px*var(--fs));line-height:1.5}
-header{background:#18181b;color:#fff;padding:12px 16px;position:sticky;top:0;z-index:50}
-.brand{color:#10b981;font-weight:800;font-size:.95rem;margin-bottom:8px}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--tx);font-size:calc(16px*var(--fs));line-height:1.55}
+header{background:#18181b;color:#fff;padding:12px 16px;position:sticky;top:0;z-index:60}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.brand{color:#10b981;font-weight:800;font-size:.95rem;cursor:pointer}
 .bar{display:flex;gap:8px;flex-wrap:wrap}
 .grp{display:flex;background:#27272a;border:1.5px solid #52525b;border-radius:8px;overflow:hidden}
-.btn{background:none;color:#e4e4e7;border:0;padding:7px 12px;font-weight:800;font-size:.82rem;cursor:pointer}
-.btn.on{background:#047857;color:#fff}.btn.th{background:#f59e0b;color:#000}
-main{max-width:860px;margin:auto;padding:18px 16px 60px}
+.btn{background:none;color:#e4e4e7;border:0;padding:7px 11px;font-weight:800;font-size:.8rem;cursor:pointer}
+.btn.on{background:#047857;color:#fff}
+.btn.th{background:#f59e0b;color:#000}
+main{max-width:760px;margin:auto;padding:18px 16px 70px}
 .wlc{background:#ecfdf5;border:2px solid #6ee7b7;border-radius:16px;padding:14px;display:flex;gap:12px;align-items:center;margin-bottom:16px;color:#064e3b}
 body.dk .wlc{background:#064e3b;color:#ecfdf5;border-color:#10b981}
-.ico{background:#047857;color:#fde047;width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0}
-.aud{width:100%;background:#065f46;color:#fff;border:0;border-radius:12px;padding:15px;font-size:1rem;font-weight:800;cursor:pointer;margin-bottom:16px}
-.tools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
-input,select{padding:10px 12px;border-radius:10px;border:1.5px solid var(--bd);background:var(--cd);color:var(--tx);font-size:.9rem}
+.ico{background:#047857;color:#fde047;width:50px;height:50px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;flex-shrink:0}
+.aud{width:100%;background:#065f46;color:#fff;border:0;border-radius:12px;padding:15px;font-size:1rem;font-weight:800;cursor:pointer;margin-bottom:18px;text-align:center}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.bdg{display:inline-flex;align-items:center;gap:5px;padding:5px 12px;border-radius:99px;font-size:.8rem;font-weight:800;background:#f1f5f9;color:#1e293b;border:1.5px solid #cbd5e1}
+.bdg.g{background:#d1fae5;color:#064e3b;border-color:#34d399}
+body.dk .bdg{background:#1e293b;color:#e2e8f0;border-color:#475569}
+h1.title{font-size:1.85rem;font-weight:900;line-height:1.18;margin-bottom:14px}
+.hero{width:100%;height:230px;object-fit:cover;border-radius:16px;margin-bottom:18px;background:#cbd5e1}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+input,select,textarea{padding:10px 12px;border-radius:10px;border:1.5px solid var(--bd);background:var(--cd);color:var(--tx);font-size:.9rem;font-family:inherit}
 .tools input{flex:1;min-width:160px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
-.card{background:var(--cd);border:1.5px solid var(--bd);border-radius:16px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column}
-.card img{width:100%;height:155px;object-fit:cover;background:#cbd5e1}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.card{background:var(--cd);border:1.5px solid var(--bd);border-radius:16px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;transition:transform .15s,border-color .15s}
+.card:hover{transform:translateY(-2px);border-color:var(--em)}
+.card img{width:100%;height:150px;object-fit:cover;background:#cbd5e1}
 .cbody{padding:14px;display:flex;flex-direction:column;gap:6px;flex:1}
-.row{display:flex;justify-content:space-between;align-items:center;font-size:.78rem}
-.pill{background:#d1fae5;color:#065f46;padding:3px 9px;border-radius:99px;font-weight:800}
+.row{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:.78rem}
+.pill{background:var(--mn);color:var(--mnt);padding:3px 9px;border-radius:99px;font-weight:800}
 .rate{font-weight:800;color:#d97706}
 .card h3{font-size:1.02rem;font-weight:900;line-height:1.25}
 .card p{font-size:.85rem;color:var(--mt)}
 .meta{font-size:.78rem;color:var(--mt);margin-top:auto;padding-top:6px;border-top:1px dashed var(--bd)}
-#mdl{position:fixed;inset:0;background:rgba(0,0,0,.65);display:none;padding:16px;overflow-y:auto;z-index:100}
-#mdl.op{display:block}
-.box{background:var(--bg);max-width:680px;margin:auto;border-radius:18px;padding:18px;position:relative}
+.intro-card{background:var(--cd);border:2px solid var(--bd);border-radius:16px;padding:18px;margin-bottom:20px}
+.rule{border-radius:16px;padding:16px;margin-bottom:16px;border:2px solid}
+.rule.g{background:#f0fdf4;border-color:#86efac}
+.rule.r{background:#fff1f2;border-color:#fda4af}
+.rule.b{background:#f0f9ff;border-color:#7dd3fc}
+body.dk .rule.g{background:#052e16;border-color:#16a34a}
+body.dk .rule.r{background:#4c0519;border-color:#e11d48}
+body.dk .rule.b{background:#082f49;border-color:#0284c7}
+.rule-head{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.num{width:28px;height:28px;border-radius:50%;background:#e2e8f0;color:#0f172a;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:.82rem}
+.rule h3{font-size:1.15rem;font-weight:900;line-height:1.25;margin-bottom:8px}
+.tts{background:rgba(255,255,255,.82);border:1.5px solid #cbd5e1;border-radius:12px;padding:12px;margin-top:12px;color:#111815}
+body.dk .tts{background:rgba(15,23,42,.65);border-color:#475569;color:#f8fafc}
+.tts-note{font-size:.78rem;font-weight:700;margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.tts-act{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.rd{background:#065f46;color:#fff;border:0;border-radius:8px;padding:10px 15px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.sp{background:#fff;color:#111;border:1.5px solid #cbd5e1;border-radius:8px;padding:9px 12px;font-weight:800;cursor:pointer}
+body.dk .sp{background:#1e293b;color:#fff;border-color:#64748b}
+footer{text-align:center;margin-top:28px;padding-top:18px;border-top:1.5px solid var(--bd);font-size:.83rem;color:var(--mt)}
+footer strong{color:#047857}
+.mdl{position:fixed;inset:0;background:rgba(0,0,0,.65);display:none;padding:16px;overflow-y:auto;z-index:120}
+.mdl.op{display:block}
+.box{background:var(--bg);color:var(--tx);max-width:680px;margin:auto;border-radius:18px;padding:18px;position:relative}
 .cls{float:right;background:#ef4444;color:#fff;border:0;width:34px;height:34px;border-radius:50%;font-weight:900;cursor:pointer}
-.hero{width:100%;height:210px;object-fit:cover;border-radius:12px;margin:10px 0 14px}
-.sec{background:var(--cd);border:1.5px solid var(--bd);border-radius:12px;padding:12px;margin:10px 0}
-.tts{background:rgba(0,0,0,.05);border:1px solid var(--bd);border-radius:10px;padding:10px;margin-top:10px}
-.rd{background:#065f46;color:#fff;border:0;border-radius:8px;padding:9px 14px;font-weight:800;cursor:pointer}
-.sp{background:var(--cd);color:var(--tx);border:1.5px solid var(--bd);border-radius:8px;padding:8px 12px;font-weight:800;cursor:pointer;margin-left:6px}
-.pick{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
-.pick img{width:100%;height:64px;object-fit:cover;border-radius:8px;cursor:pointer;border:2px solid transparent}
+.qr-wrap{text-align:center;padding:14px;border:2px dashed var(--bd);border-radius:14px;margin:12px 0;background:var(--cd)}
+.qr-wrap img{width:210px;height:210px;max-width:100%;margin:8px auto;display:block}
+.act-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.act-btn{flex:1;min-width:130px;padding:11px;border-radius:10px;font-weight:800;cursor:pointer;border:0;background:var(--em);color:#fff;text-align:center}
+.act-btn.sec{background:var(--cd);color:var(--tx);border:1.5px solid var(--bd)}
+.pick{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
+.pick img{width:100%;height:62px;object-fit:cover;border-radius:8px;cursor:pointer;border:2px solid transparent}
 .pick img:hover{border-color:#047857}
-footer{text-align:center;margin-top:28px;padding-top:16px;border-top:1.5px solid var(--bd);font-size:.83rem;color:var(--mt)}
+@media print{
+  body *{visibility:hidden!important}
+  #printArea,#printArea *{visibility:visible!important}
+  #printArea{position:absolute;left:0;top:0;width:100%;text-align:center;padding:20px;background:#fff;color:#000}
+  .no-print{display:none!important}
+}
 </style>
 </head>
 <body>
-<header>
-  <div class="brand">🔊 A.C.E.H. — Banda Aceh Heritage</div>
+<header class="no-print">
+  <div class="topbar">
+    <div class="brand" onclick="goHome()">🔊 A.C.E.H. — Banda Aceh Heritage</div>
+    <div style="display:flex;gap:6px">
+      <button class="btn" style="border:1px solid #52525b;border-radius:8px" onclick="openAdmin()">👤 Admin</button>
+      <button class="btn" style="border:1px solid #52525b;border-radius:8px" onclick="openShare()">📤 Kirim Tim</button>
+    </div>
+  </div>
   <div class="bar">
     <div class="grp">
       <button class="btn on" id="bi" onclick="setLang('id')">ID</button>
@@ -61,104 +102,580 @@ footer{text-align:center;margin-top:28px;padding-top:16px;border-top:1.5px solid
     <div class="grp">
       <button class="btn th" id="tl" onclick="setTheme('light')">☀️</button>
       <button class="btn" id="td" onclick="setTheme('dark')">🌙</button>
+      <button class="btn" id="thc" onclick="setTheme('hc')">⚡</button>
     </div>
   </div>
 </header>
 
-<main>
-  <div class="wlc">
-    <div class="ico">✨</div>
-    <div>
-      <h2 id="wt" style="font-size:.92rem;font-weight:900">PEUMULIA JAMEE ADAT GEUTANYOE</h2>
-      <p id="wd" style="font-size:.85rem;font-weight:700">Memuliakan tamu adalah adat dan kehormatan kami. Selamat datang di Serambi Mekkah.</p>
-    </div>
-  </div>
+<main id="app"></main>
+<footer class="no-print" id="mainFooter"></footer>
 
-  <button class="aud" id="ma" onclick="welcomeAudio()">🎧 Saleum Teuka — Putar Panduan Suara</button>
-
-  <div class="tools">
-    <input id="q" oninput="renderList()" placeholder="Cari Masjid Raya, Tsunami, PLTD Apung...">
-    <select id="cat" onchange="renderList()">
-      <option value="all">Semua Kategori</option>
-      <option value="Religi">Masjid / Religi</option>
-      <option value="Sejarah">Sejarah & Memorial</option>
-      <option value="Museum">Museum</option>
-      <option value="Pantai">Wisata Pantai</option>
-    </select>
-  </div>
-
-  <div class="grid" id="ls"></div>
-
-  <footer>
-    <div><strong>A.C.E.H. (Aceh Culture, Etiquette, and Hospitality)</strong> — Destinasi Banda Aceh</div>
-    <p style="margin-top:8px;font-weight:900;color:#047857">Teurimong Geunaseh • Thank You</p>
-  </footer>
-</main>
-
-<div id="mdl" onclick="if(event.target.id==='mdl')closeM()">
+<!-- Modal QR / Detail / Admin / Share -->
+<div class="mdl" id="mdl" onclick="if(event.target.id==='mdl')closeM()">
   <div class="box">
     <button class="cls" onclick="closeM()">✕</button>
     <div id="mc"></div>
   </div>
 </div>
 
+<!-- Area Cetak QR -->
+<div id="printArea" style="display:none"></div>
+<audio id="ttsAudio" style="display:none"></audio>
+
 <script>
-let L='id',R=1,F=0,cur=null,IMGS=[];
+const REPO='vionalisva-star/ACEH-GUIDE';
+const ADMIN_EMAIL='adminacehsite@gmail.com',ADMIN_PASS='qwerty123';
+let L='id',R=1,F=0,IMGS=[],currentId=null,isAdmin=sessionStorage.getItem('aceh_admin')==='1';
+
 const PHOTO_MAP=JSON.parse(localStorage.getItem('aceh_photo_map')||'{}');
-const D=[
-{id:'mrb001',cat:'Religi',ti:'Masjid Raya Baiturrahman',te:'Baiturrahman Grand Mosque',rate:'4.9',st:'Buka 24 Jam',di:'Ikon utama Banda Aceh dengan arsitektur megah berdinding putih, kubah hitam, menara tinggi, serta pelataran berpayung.',de:'Main icon of Banda Aceh with white walls, black domes, and tall minarets.',et_i:'Kenakan pakaian sopan dan menutup aurat, lepas alas kaki sebelum masuk area masjid, serta jaga ketenangan saat ibadah.',et_e:'Dress modestly, remove footwear before entering, and maintain quietness during prayers.'},
-{id:'mta002',cat:'Sejarah',ti:'Museum Tsunami Aceh',te:'Aceh Tsunami Museum',rate:'4.6',st:'09.00 - 16.00',di:'Ruang edukasi dan memorial gempa serta tsunami 2004 melalui pameran interaktif dan lorong refleksi.',de:'Educational memorial of the 2004 tsunami with interactive exhibits and reflection corridor.',et_i:'Jaga sikap khidmat dan suara tetap pelan di ruang memorial maupun sumur doa.',et_e:'Maintain solemn attitude and keep voices low in memorial areas.'},
-{id:'plt003',cat:'Museum',ti:'Museum PLTD Apung',te:'PLTD Apung Monument',rate:'4.6',st:'09.00 - 17.00',di:'Kapal pembangkit listrik apung raksasa yang terseret ke daratan akibat tsunami 2004.',de:'Giant floating power plant ship swept inland by the 2004 tsunami.',et_i:'Patuhi batas pengaman di dek kapal, tidak membuang sampah, dan hormati situs sejarah.',et_e:'Follow safety boundaries on deck, do not litter, and respect the historic site.'},
-{id:'krl004',cat:'Sejarah',ti:'Boat di Atas Rumah Lampulo',te:'Lampulo Boat on Roof',rate:'4.5',st:'Siang - 18.00',di:'Perahu nelayan yang terdampar di atas atap rumah warga kawasan Lampulo saat tsunami 2004.',de:'Fishing boat stranded on a residential roof in Lampulo during the 2004 tsunami.',et_i:'Berada di kawasan permukiman warga, jaga ketenangan lingkungan dan sopan santun.',et_e:'Located in a residential area; keep noise down and respect residents.'},
-{id:'gng005',cat:'Sejarah',ti:'Taman Putroe Phang (Gunongan)',te:'Gunongan Historical Park',rate:'4.4',st:'08.00 - 18.00',di:'Kompleks taman bersejarah di pusat kota dengan bangunan cagar budaya Gunongan peninggalan Kesultanan Aceh.',de:'Historic park in downtown Banda Aceh featuring Gunongan heritage structure.',et_i:'Jangan memanjat atau mencoret bangunan cagar budaya dan jaga kebersihan taman.',et_e:'Do not climb or deface heritage structures and keep the park clean.'},
-{id:'msa006',cat:'Museum',ti:'Museum Aceh',te:'Aceh State Museum',rate:'4.6',st:'09.00 - 16.00',di:'Menyimpan beragam koleksi budaya, naskah kuno, perlengkapan adat, dan sejarah masyarakat Aceh.',de:'Houses cultural collections, ancient manuscripts, traditional tools, and Acehnese history.',et_i:'Ikuti aturan museum, jangan menyentuh koleksi, dan hindari lampu kilat bila dilarang.',et_e:'Follow museum rules, do not touch artifacts, and avoid flash if restricted.'},
-{id:'khp007',cat:'Sejarah',ti:'Kerkhoff Poetjoet (Peucut)',te:'Kerkhof Peucut Memorial',rate:'4.5',st:'08.00 - 17.00',di:'Kompleks pemakaman bersejarah yang berkaitan dengan catatan masa lalu dan peperangan di Aceh.',de:'Historic military cemetery linked to Aceh past conflicts.',et_i:'Jaga ketenangan dan sikap hormat di area pemakaman serta tidak merusak nisan.',et_e:'Maintain quiet and respectful conduct in the cemetery.'},
-{id:'pul008',cat:'Pantai',ti:'Pantai Ulee Lheue',te:'Ulee Lheue Beach',rate:'4.4',st:'06.00 - 18.00',di:'Pantai terdekat dari pusat Banda Aceh di Kecamatan Meuraxa untuk menikmati angin laut dan senja.',de:'Nearest beach to central Banda Aceh in Meuraxa District for sea breeze and sunset.',et_i:'Berpakaian sopan sesuai adat Aceh, perhatikan keselamatan ombak, dan jaga kebersihan pantai.',et_e:'Dress modestly, mind wave safety, and keep the beach clean.'}
+const CUSTOM_DATA=JSON.parse(localStorage.getItem('aceh_custom_data')||'null');
+
+const BASE_D=[
+{
+ id:'mrb001',cat:'Religi & Budaya',cat_e:'Religious & Cultural Heritage',rate:'4.9',st:'Buka 24 Jam',st_e:'Open 24 Hours',
+ ti:'Masjid Raya Baiturrahman',te:'Baiturrahman Grand Mosque',
+ sub:'Baiturrahman Grand Mosque',sub_e:'Baiturrahman Grand Mosque',
+ di:'Masjid Raya Baiturrahman berdiri sebagai ikon spiritual, simbol sejarah ketangguhan, dan mercusuar kebangkitan Aceh. Dipandu tradisi Peumulia Jamee, kami menyambut hangat setiap pengunjung untuk merasakan keagungan arsitektur dan ketenangan sakral di Serambi Mekkah.',
+ de:'Baiturrahman Grand Mosque stands as the spiritual icon, historic symbol of resilience, and beacon of Acehnese revival. Guided by the Peumulia Jamee tradition, we warmly welcome every visitor to experience the architectural grandeur and sacred serenity in the Veranda of Mecca.',
+ rules:[
+  {t:'g',bi:'✓ Etika Dianjurkan',be:'✓ Recommended Etiquette',hi:'Etika Berpakaian Sopan & Menutup Aurat',he:'Modest Dress Code & Attire Etiquette',pi:'Sebagai tempat ibadah yang dihormati, seluruh pengunjung dimohon berpakaian sopan menutup aurat (celana panjang bagi pria, pakaian longgar dan kerudung bagi wanita). Kain penutup dan kerudung pinjaman gratis tersedia di pintu masuk utama.',pe:'As a revered place of worship, all visitors are requested to dress modestly covering aurat (long trousers for gentlemen, loose-fitting modest attire and headscarf for ladies). Complimentary loan cloaks and headscarves are provided at the main entrance.'},
+  {t:'g',bi:'✓ Etika Dianjurkan',be:'✓ Recommended Etiquette',hi:'Etika Waktu Salat & Kekhidmatan',he:'Prayer Time Etiquette & Sacred Reverence',pi:'Saat azan berkumandang hingga salat berjamaah selesai (sekitar 20–30 menit), tur wisata, foto di dalam ruangan, dan sightseeing dihentikan sejenak untuk menghormati jamaah salat.',pe:'During the call to prayer (Adhan) until congregational prayers conclude (approx. 20–30 minutes), touring, indoor photography, and sightseeing pause to honor worshippers.'},
+  {t:'r',bi:'🚫 Dilarang Keras',be:'🚫 Strictly Prohibited',hi:'Batas Alas Kaki Suci & Kebersihan Marmer',he:'Sacred Footwear Boundary & Marble Cleanliness',pi:'Mohon melepas alas kaki di batas yang ditandai sebelum melangkah ke halaman marmer putih. Mengonsumsi makanan berat dan membuang sampah dilarang keras di area suci.',pe:'Please remove footwear at marked boundaries before stepping onto the white marble courtyard. Consuming heavy food and littering are strictly prohibited within the sacred grounds.'},
+  {t:'b',bi:'ⓘ Warisan Budaya',be:'ⓘ Cultural Heritage',hi:'Warisan Sejarah & Ketangguhan Tsunami 2004',he:'Historical Legacy & 2004 Tsunami Resilience',pi:'Didirikan pada masa Kesultanan Aceh (1612 M), masjid ini secara mukjizat bertahan dari gelombang tsunami 26 Desember 2004 dan menyelamatkan ribuan warga.',pe:'Founded during the Aceh Sultanate era (1612 AD), the mosque miraculously withstood the devastating December 26, 2004 tsunami waves, sheltering and saving thousands of citizens.'}
+ ]
+},
+{
+ id:'mta002',cat:'Situs Sejarah & Memorial',cat_e:'Historical Site & Tsunami Memorial',rate:'4.6',st:'09.00 - 16.00 (Tutup Jumat)',st_e:'09.00 - 16.00 (Closed Friday)',
+ ti:'Museum Tsunami Aceh',te:'Aceh Tsunami Museum',
+ sub:'Aceh Tsunami Museum',sub_e:'Aceh Tsunami Museum',
+ di:'Museum Tsunami Aceh menghadirkan ruang edukasi dan memorial gempa serta tsunami 2004 melalui pameran interaktif, lorong refleksi, serta arsitektur simbolis ketangguhan masyarakat Aceh.',
+ de:'Aceh Tsunami Museum offers an educational and memorial space for the 2004 earthquake and tsunami through interactive exhibits, reflection corridors, and symbolic architecture.',
+ rules:[
+  {t:'g',bi:'✓ Etika Dianjurkan',be:'✓ Recommended Etiquette',hi:'Adab Takzim di Lorong Tsunami & Ruang Sumur Doa',he:'Respectful Conduct in Tsunami Corridor & Chamber of Blessing',pi:'Saat melintasi Lorong Tsunami yang bergemuruh dan memasuki Ruang Sumur Doa (Chamber of Blessing) yang memuat nama-nama syuhada korban tsunami, pengunjung dihimbau bertakzim, menjaga ketenangan, dan mendoakan para korban.',pe:'When walking through the roaring Tsunami Corridor and entering the Chamber of Blessing containing victims names, visitors are asked to remain respectful, quiet, and pray for the victims.'},
+  {t:'r',bi:'🚫 Hal yang Dihindari',be:'🚫 Things to Avoid',hi:'Etika Fotografi: Hindari Pose Swafoto Berlebihan',he:'Photography Ethics: Avoid Excessive Selfie Poses',pi:'Museum ini adalah tempat perenungan duka dan sejarah kemanusiaan. Pengunjung dihimbau tidak berpose ria, melompat, atau berswafoto yang tidak pantas di depan diorama kehancuran dan memorial nama korban.',pe:'This museum is a place of mourning and human history. Visitors are discouraged from striking cheerful poses, jumping, or taking inappropriate selfies in front of destruction dioramas and victim memorials.'},
+  {t:'b',bi:'ℹ️ Kearifan & Sejarah',be:'ℹ️ Wisdom & History',hi:'Lorong Harapan (Chamber of Hope) & Bantuan 54 Negara',he:'Chamber of Hope & Aid from 54 Countries',pi:'Di jembatan perdamaian, Anda dapat menyaksikan simbol solidaritas global dari 54 negara yang membantu rehabilitasi Aceh pascatsunami 2004.',pe:'On the bridge of peace, you can witness the global solidarity of 54 countries that helped rehabilitate Aceh after the 2004 tsunami.'}
+ ]
+},
+{
+ id:'plt003',cat:'Museum & Monumen',cat_e:'Museum & Monument',rate:'4.6',st:'09.00 - 17.00',st_e:'09.00 - 17.00',
+ ti:'Museum PLTD Apung',te:'PLTD Apung Museum',
+ sub:'PLTD Apung Tsunami Monument',sub_e:'PLTD Apung Tsunami Monument',
+ di:'Museum PLTD Apung menampilkan kapal pembangkit listrik apung raksasa seberat 2.600 ton yang terseret ke daratan akibat tsunami 2004 dan kini ditata menjadi kawasan edukasi kebencanaan.',
+ de:'PLTD Apung Museum features a massive 2,600-ton floating power plant ship swept inland by the 2004 tsunami, now an educational disaster monument.',
+ rules:[
+  {t:'g',bi:'✓ Etika Dianjurkan',be:'✓ Recommended Etiquette',hi:'Menjaga Ketertiban di Area Monumen',he:'Maintain Order in Monument Area',pi:'Patuhi batas pengaman di dek kapal dan area sekitar, tidak membuang sampah sembarangan, serta hormati nilai historis situs.',pe:'Observe safety boundaries on the ship deck and surrounding area, do not litter, and respect the historic value of the site.'},
+  {t:'b',bi:'ⓘ Nilai Edukasi',be:'ⓘ Educational Value',hi:'Saksi Sejarah Tsunami 2004',he:'Witness to the 2004 Tsunami',pi:'Kapal ini menjadi bukti kekuatan gelombang tsunami yang dahsyat serta pengingat pentingnya kesiapsiagaan bencana.',pe:'The ship stands as evidence of the tsunami force and a reminder of disaster preparedness.'}
+ ]
+},
+{
+ id:'krl004',cat:'Saksi Sejarah Tsunami',cat_e:'Tsunami Historical Site',rate:'4.5',st:'Siang - 18.00',st_e:'Midday - 18.00',
+ ti:'Boat di Atas Rumah Lampulo',te:'Lampulo Boat on Roof',
+ sub:'Lampulo Boat on Roof Memorial',sub_e:'Lampulo Boat on Roof Memorial',
+ di:'Perahu nelayan yang terdampar di atas atap rumah warga kawasan Lampulo saat tsunami 2004 dan dipertahankan sebagai saksi bisu peristiwa serta solidaritas warga.',
+ de:'A fishing boat stranded on a residential roof in Lampulo during the 2004 tsunami, preserved as a silent witness to the event and community solidarity.',
+ rules:[
+  {t:'g',bi:'✓ Etika Dianjurkan',be:'✓ Recommended Etiquette',hi:'Menghormati Lingkungan Permukiman Warga',he:'Respect the Residential Neighborhood',pi:'Karena berada di kawasan permukiman warga Lampulo, jaga ketenangan lingkungan dan utamakan sopan santun kepada penduduk sekitar.',pe:'Located in a residential neighborhood in Lampulo; please keep noise down and respect local residents.'},
+  {t:'r',bi:'🚫 Hal yang Dihindari',be:'🚫 Things to Avoid',hi:'Dilarang Memanjat Perahu',he:'Do Not Climb the Boat',pi:'Perahu adalah benda bersejarah; dilarang memanjat atau merusak bagian perahu dan rumah di bawahnya.',pe:'The boat is a historic artifact; climbing or damaging the boat or house structure is prohibited.'}
+ ]
+},
+{
+ id:'gng005',cat:'Warisan Kesultanan',cat_e:'Sultanate Heritage',rate:'4.4',st:'08.00 - 18.00',st_e:'08.00 - 18.00',
+ ti:'Taman Putroe Phang & Gunongan',te:'Putroe Phang Park & Gunongan',
+ sub:'Taman Sari Gunongan',sub_e:'Taman Sari Gunongan',
+ di:'Taman Putroe Phang merupakan kompleks taman bersejarah di pusat kota yang menjadi lokasi bangunan cagar budaya Gunongan peninggalan masa Kesultanan Aceh.',
+ de:'Putroe Phang Park is a historic park in the city center housing Gunongan, a cultural heritage structure from the Aceh Sultanate era.',
+ rules:[
+  {t:'g',bi:'✓ Etika Dianjurkan',be:'✓ Recommended Etiquette',hi:'Menjaga Kelestarian Cagar Budaya',he:'Preserve Cultural Heritage',pi:'Jangan memanjat atau mencoret bangunan batu bata bersejarah Gunongan, serta jaga kebersihan area taman.',pe:'Do not climb or write on the historic brick walls of Gunongan, and keep the park clean.'},
+  {t:'b',bi:'ⓘ Sejarah',be:'ⓘ History',hi:'Peninggalan Sultan Iskandar Muda',he:'Legacy of Sultan Iskandar Muda',pi:'Gunongan dibangun sebagai simbol kasih sayang Sultan Iskandar Muda kepada Putri Phang dari Pahang.',pe:'Gunongan was built as a symbol of Sultan Iskandar Muda love for Princess Phang of Pahang.'}
+ ]
+},
+{
+ id:'msa006',cat:'Budaya & Adat',cat_e:'Culture & Heritage',rate:'4.6',st:'09.00 - 16.00 (Tutup Jumat)',st_e:'09.00 - 16.00 (Closed Friday)',
+ ti:'Museum Aceh',te:'Aceh State Museum',
+ sub:'Aceh State Museum',sub_e:'Aceh State Museum',
+ di:'Museum Aceh menyimpan beragam koleksi budaya, naskah kuno, perlengkapan adat, dan sejarah masyarakat Aceh dalam bangunan berarsitektur tradisional.',
+ de:'Aceh State Museum houses cultural collections, ancient manuscripts, traditional tools, and Acehnese history in a traditional-style building.',
+ rules:[
+  {t:'g',bi:'✓ Etika Dianjurkan',be:'✓ Recommended Etiquette',hi:'Mematuhi Aturan Museum',he:'Follow Museum Rules',pi:'Ikuti aturan museum termasuk larangan menyentuh koleksi tertentu atau menggunakan lampu kilat bila tidak diperkenankan.',pe:'Follow museum rules, including not touching restricted collections or using flash photography.'}
+ ]
+},
+{
+ id:'khp007',cat:'Situs Sejarah',cat_e:'Historical Site',rate:'4.5',st:'08.00 - 17.00',st_e:'08.00 - 17.00',
+ ti:'Kerkhoff Poetjoet (Peucut)',te:'Kerkhof Peucut Memorial',
+ sub:'Kerkhof Peucut',sub_e:'Kerkhof Peucut',
+ di:'Kerkhoff Poetjoet (Kerkhof Peucut) adalah kompleks makam bersejarah yang berkaitan dengan catatan masa lalu dan peperangan di Aceh, menghadirkan suasana hening dan reflektif.',
+ de:'Kerkhof Peucut is a historic cemetery complex linked to Aceh past conflicts, offering a quiet and reflective atmosphere.',
+ rules:[
+  {t:'g',bi:'✓ Etika Dianjurkan',be:'✓ Recommended Etiquette',hi:'Menjaga Ketenangan & Rasa Hormat',he:'Maintain Quietness & Respect',pi:'Jaga ketenangan dan sikap hormat di area pemakaman bersejarah serta tidak merusak nisan maupun tanaman di sekitarnya.',pe:'Maintain quiet and respectful conduct in the historic cemetery and do not damage gravestones or plants.'}
+ ]
+},
+{
+ id:'pul008',cat:'Wisata Pantai',cat_e:'Coastal Tourism',rate:'4.4',st:'06.00 - 18.00',st_e:'06.00 - 18.00',
+ ti:'Pantai Ulee Lheue',te:'Ulee Lheue Beach',
+ sub:'Pantai Cermin Ulee Lheue',sub_e:'Ulee Lheue Beach',
+ di:'Pantai Ulee Lheue terletak di Kecamatan Meuraxa dan menjadi destinasi pesisir terdekat dari pusat Banda Aceh untuk menikmati angin laut, panorama senja, serta kuliner lokal.',
+ de:'Ulee Lheue Beach in Meuraxa District is the nearest coastal destination from central Banda Aceh for sea breeze, sunset views, and local street food.',
+ rules:[
+  {t:'g',bi:'✓ Etika Dianjurkan',be:'✓ Recommended Etiquette',hi:'Berpakaian Sopan Sesuai Adat Aceh',he:'Dress Modestly per Acehnese Customs',pi:'Pengunjung dihimbau berpakaian sopan dan menjaga adab saat berada di kawasan pantai dan spot foto.',pe:'Visitors are advised to dress modestly and maintain etiquette at the beach and photo spots.'},
+  {t:'r',bi:'🚫 Hal yang Dihindari',be:'🚫 Things to Avoid',hi:'Jaga Keselamatan & Kebersihan Pantai',he:'Mind Safety & Beach Cleanliness',pi:'Perhatikan kondisi ombak, awasi anak-anak, dan jangan membuang sampah di garis pantai.',pe:'Watch out for waves, supervise children, and do not litter along the shoreline.'}
+ ]
+}
 ];
-const H={id:{wt:'PEUMULIA JAMEE ADAT GEUTANYOE',wd:'Memuliakan tamu adalah adat dan kehormatan kami. Selamat datang di Serambi Mekkah.',ma:'🎧 Saleum Teuka — Putar Panduan Suara',rd:'🔊 Bacakan Teks',et:'Panduan Etika Peumulia Jamee',ch:'🖼️ Ganti Foto'},en:{wt:'ACEHNESE HOSPITALITY HERITAGE',wd:'Honoring guests is our sacred tradition. Welcome to the Serambi Mekkah.',ma:'🎧 Welcome — Start Audio Guide',rd:'🔊 Read Aloud',et:'Peumulia Jamee Etiquette Guide',ch:'🖼️ Change Photo'}};
+
+let D = CUSTOM_DATA || JSON.parse(JSON.stringify(BASE_D));
+
+const TXT={
+ id:{
+  wTitle:'PEUMULIA JAMEE ADAT GEUTANYOE',
+  wDesc:'Memuliakan tamu adalah adat dan kehormatan kami. Selamat datang di Serambi Mekkah.',
+  mainAudio:'Saleum Teuka — Putar Panduan Suara',
+  introTitle:'Panduan Warisan Lokal & Rasa Hormat',
+  secTitle:'Norma, Etika & Informasi Budaya',
+  read:'Bacakan Teks',ttsNote:'Tersedia narasi suara otomatis (Text-to-Speech)',
+  back:'← Kembali ke Daftar Destinasi',qrBtn:'📱 Tampilkan QR Wisata',
+  qrTitle:'QR Code Fisik Wisata',printQr:'🖨️ Cetak Plakat QR',downloadQr:'⬇️ Unduh QR',copyLink:'🔗 Salin Link',
+  pickPhoto:'🖼️ Ganti Foto Destinasi (ketuk foto yang cocok):',
+  footerDesc:'A.C.E.H. (Aceh Culture, Etiquette, and Hospitality) — Digital Guide to Peumulia Jamee Cultural Values via Physical QR Code for Inclusive & Sustainable Tourism in Aceh.',
+  thanks:'Teurimong Geunaseh • Thank You'
+ },
+ en:{
+  wTitle:'ACEHNESE HOSPITALITY HERITAGE',
+  wDesc:'Honoring guests is our sacred tradition. Welcome to the Serambi Mekkah.',
+  mainAudio:'Welcome — Start Audio Guide',
+  introTitle:'Local Heritage & Respect Guidelines',
+  secTitle:'Culture, Etiquette & Guidelines',
+  read:'Read Aloud',ttsNote:'Automated Text-to-Speech reader available',
+  back:'← Back to Destination List',qrBtn:'📱 Show Destination QR',
+  qrTitle:'Physical Destination QR Code',printQr:'🖨️ Print QR Sign',downloadQr:'⬇️ Download QR',copyLink:'🔗 Copy Link',
+  pickPhoto:'🖼️ Change Destination Photo (tap matching photo):',
+  footerDesc:'A.C.E.H. (Aceh Culture, Etiquette, and Hospitality) — Digital Guide to Peumulia Jamee Cultural Values via Physical QR Code for Inclusive & Sustainable Tourism in Aceh.',
+  thanks:'Teurimong Geunaseh • Thank You'
+ }
+};
+
+const FALLBACK_IMGS=[
+ 'https://images.unsplash.com/photo-1564769625905-50e93615e769?auto=format&fit=crop&w=800&q=80',
+ 'https://images.unsplash.com/photo-1544027993-37dbfe43562a?auto=format&fit=crop&w=800&q=80',
+ 'https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=800&q=80',
+ 'https://images.unsplash.com/photo-1518684079-3c830dcef090?auto=format&fit=crop&w=800&q=80',
+ 'https://images.unsplash.com/photo-1584551246679-0daf3d275d0f?auto=format&fit=crop&w=800&q=80',
+ 'https://images.unsplash.com/photo-1565060169194-19fabf63012c?auto=format&fit=crop&w=800&q=80',
+ 'https://images.unsplash.com/photo-1519817650390-64a93db51149?auto=format&fit=crop&w=800&q=80',
+ 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80'
+];
+
+function getOrigin(){return location.origin}
+function qrUrl(id){return getOrigin()+'/q/'+id}
 function getImg(d,i){
-  if(PHOTO_MAP[d.id])return './'+PHOTO_MAP[d.id];
-  if(IMGS[i])return './'+IMGS[i];
-  return '';
+ if(PHOTO_MAP[d.id])return './'+PHOTO_MAP[d.id];
+ if(d.img)return d.img;
+ if(IMGS[i])return './'+IMGS[i];
+ return FALLBACK_IMGS[i%FALLBACK_IMGS.length];
 }
 async function loadPhotos(){
+ try{
+  const res=await fetch('https://api.github.com/repos/'+REPO+'/contents');
+  const files=await res.json();
+  if(Array.isArray(files))IMGS=files.filter(f=>/\.(jpg|jpeg|png|webp)$/i.test(f.name)).map(f=>f.name).sort();
+ }catch(e){}
+ routeAndRender();
+}
+
+/* ===== ROUTING /q/:id DAN ?q=id ===== */
+function getIdFromURL(){
+ const p=location.pathname.replace(/\/+$/,'');
+ let m=p.match(/\/q\/([a-z0-9_-]+)/i);
+ if(m)return m[1];
+ const sp=new URLSearchParams(location.search).get('q');
+ if(sp)return sp;
+ const h=location.hash.replace(/^#\/?q\//i,'');
+ if(h&&D.some(x=>x.id===h))return h;
+ return null;
+}
+
+function goHome(){
+ currentId=null;
+ if(location.pathname.includes('/q/')||location.search.includes('q=')){
+  history.pushState({},'','/');
+ }
+ renderHome();
+}
+function goDest(id){
+ currentId=id;
+ const url='/q/'+id;
+ history.pushState({id},'',url);
+ renderDest(id);
+ window.scrollTo(0,0);
+}
+window.onpopstate=()=>{routeAndRender()};
+
+function routeAndRender(){
+ const id=getIdFromURL();
+ if(id&&D.some(x=>x.id===id)){currentId=id;renderDest(id)}
+ else{currentId=null;renderHome()}
+}
+
+/* ===== RENDER HOME ===== */
+function renderHome(){
+ const t=TXT[L];
+ document.title='A.C.E.H. — Destinasi Wisata Banda Aceh';
+ const app=document.getElementById('app');
+ app.innerHTML=`
+  <div class="wlc">
+   <div class="ico">✨</div>
+   <div>
+    <h2 style="font-size:.92rem;font-weight:900">${t.wTitle}</h2>
+    <p style="font-size:.85rem;font-weight:700">${t.wDesc}</p>
+   </div>
+  </div>
+  <button class="aud" onclick="welcomeAudio()">🎧 ${t.mainAudio}</button>
+  <div class="badges">
+   <span class="bdg g">✦ ${L==='id'?'8 Destinasi Wisata Banda Aceh':'8 Banda Aceh Destinations'}</span>
+   <span class="bdg">📍 Banda Aceh, Aceh</span>
+   <span class="bdg">📱 QR Per Wisata</span>
+  </div>
+  <h1 class="title">${L==='id'?'Destinasi Sejarah, Religi & Pantai':'Historical, Religious & Coastal Destinations'}</h1>
+  <div class="tools">
+   <input id="q" oninput="renderCards()" placeholder="${L==='id'?'Cari Masjid Raya, Tsunami, PLTD Apung...':'Search Baiturrahman, Tsunami, PLTD Apung...'}">
+   <select id="cat" onchange="renderCards()"><option value="all">${L==='id'?'Semua Kategori':'All Categories'}</option><option value="Religi">Religi</option><option value="Sejarah">Sejarah & Memorial</option><option value="Museum">Museum</option><option value="Pantai">Pantai</option></select>
+  </div>
+  <div class="grid" id="grid"></div>
+ `;
+ document.getElementById('mainFooter').innerHTML=`
+  <div><strong>A.C.E.H. — Banda Aceh Heritage</strong></div>
+  <p style="margin-top:6px">${t.footerDesc}</p>
+  <p style="margin-top:8px;font-weight:900;color:#047857">${t.thanks}</p>
+ `;
+ renderCards();
+}
+
+function renderCards(){
+ const grid=document.getElementById('grid');if(!grid)return;
+ const s=(document.getElementById('q')?.value||'').toLowerCase();
+ const c=document.getElementById('cat')?.value||'all';
+ grid.innerHTML='';
+ D.filter(d=>{
+  const matchCat=c==='all'||d.cat.toLowerCase().includes(c.toLowerCase())||(d.cat_e||'').toLowerCase().includes(c.toLowerCase());
+  const ti=L==='id'?d.ti:d.te,di=L==='id'?d.di:d.de;
+  const matchQ=!s||(ti+di+d.cat).toLowerCase().includes(s);
+  return matchCat&&matchQ;
+ }).forEach((d)=>{
+  const idx=D.indexOf(d),img=getImg(d,idx);
+  const el=document.createElement('div');el.className='card';
+  el.onclick=()=>goDest(d.id);
+  el.innerHTML=`
+   <img src="${img}" alt="${d.ti}" onerror="this.src='${FALLBACK_IMGS[idx%8]}'">
+   <div class="cbody">
+    <div class="row"><span class="pill">${L==='id'?d.cat:d.cat_e}</span><span class="rate">★ ${d.rate}</span></div>
+    <h3>${L==='id'?d.ti:d.te}</h3>
+    <p>${L==='id'?d.di:d.de}</p>
+    <div class="meta">🕒 ${L==='id'?d.st:d.st_e} • /q/${d.id}</div>
+   </div>`;
+  grid.appendChild(el);
+ });
+}
+
+/* ===== RENDER HALAMAN DETAIL /q/:id ===== */
+function renderDest(id){
+ const d=D.find(x=>x.id===id);if(!d){goHome();return}
+ const t=TXT[L],idx=D.indexOf(d),img=getImg(d,idx);
+ document.title=(L==='id'?d.ti:d.te)+' — A.C.E.H.';
+ const app=document.getElementById('app');
+ let rulesHtml='';
+ d.rules.forEach((r,i)=>{
+  const badge=L==='id'?r.bi:r.be,title=L==='id'?r.hi:r.he,desc=L==='id'?r.pi:r.pe;
+  rulesHtml+=`
+   <div class="rule ${r.t}">
+    <div class="rule-head"><span class="num">${i+1}</span><span class="pill">${badge}</span></div>
+    <h3>${title}</h3>
+    <p style="margin-bottom:10px">${desc}</p>
+    <div class="tts">
+     <div class="tts-note">🔊 ${t.ttsNote}</div>
+     <div class="tts-act">
+      <button class="rd" onclick="speakText('${escapeQ(title)}. ${escapeQ(desc)}')">🔊 ${t.read}</button>
+      <button class="sp" onclick="rate(this)">${R}x</button>
+     </div>
+    </div>
+   </div>`;
+ });
+
+ app.innerHTML=`
+  <div style="margin-bottom:12px" class="no-print">
+   <button class="act-btn sec" style="padding:9px 14px;font-size:.85rem" onclick="goHome()">${t.back}</button>
+  </div>
+  <div class="wlc">
+   <div class="ico">✨</div>
+   <div>
+    <h2 style="font-size:.92rem;font-weight:900">${t.wTitle}</h2>
+    <p style="font-size:.85rem;font-weight:700">${t.wDesc}</p>
+   </div>
+  </div>
+  <button class="aud" onclick="speakText('${escapeQ((L==='id'?d.ti:d.te)+'. '+(L==='id'?d.di:d.de))}')">🎧 ${t.mainAudio}</button>
+  <div class="badges">
+   <span class="bdg g">✦ ${L==='id'?d.cat:d.cat_e}</span>
+   <span class="bdg">📍 Banda Aceh, Aceh</span>
+   <span class="bdg">🧭 ${d.rules.length} ${L==='id'?'Norma & Panduan':'Etiquette Guides'}</span>
+  </div>
+  <h1 class="title">${L==='id'?d.ti:d.te}</h1>
+  <img class="hero" src="${img}" alt="${d.ti}" onerror="this.src='${FALLBACK_IMGS[idx%8]}'">
+  <div class="intro-card">
+   <h3 style="font-size:1.25rem;font-weight:900;margin-bottom:8px">🛡️ ${t.introTitle}</h3>
+   <p>${L==='id'?d.di:d.de}</p>
+   <div class="tts">
+    <div class="tts-note">🔊 ${t.ttsNote}</div>
+    <div class="tts-act">
+     <button class="rd" onclick="speakText('${escapeQ(t.introTitle+'. '+(L==='id'?d.di:d.de))}')">🔊 ${t.read}</button>
+     <button class="sp" onclick="rate(this)">${R}x</button>
+    </div>
+   </div>
+  </div>
+  <h2 style="font-size:1.55rem;font-weight:900;margin-bottom:14px">${t.secTitle}</h2>
+  ${rulesHtml}
+  <div class="act-row no-print">
+   <button class="act-btn" onclick="openQR('${d.id}')">${t.qrBtn}</button>
+  </div>
+ `;
+ document.getElementById('mainFooter').innerHTML=`
+  <div class="badge" style="justify-content:center;margin-bottom:8px;font-family:monospace">▦ Permanent Physical QR Route: <strong>/q/${d.id}</strong></div>
+  <p>${t.footerDesc}</p>
+  <p style="margin-top:8px;font-weight:900;color:#047857">${t.thanks}</p>
+ `;
+}
+
+function escapeQ(s){return String(s).replace(/'/g,"\\'").replace(/\n/g,' ')}
+
+/* ===== QR CODE & PRINT ===== */
+function openQR(id){
+ const d=D.find(x=>x.id===id);if(!d)return;
+ const url=qrUrl(id);
+ const qrImg='https://api.qrserver.com/v1/create-qr-code/?size=320x320&data='+encodeURIComponent(url);
+ const t=TXT[L];
+ document.getElementById('mc').innerHTML=`
+  <h2 style="font-weight:900;margin-bottom:6px">${t.qrTitle}</h2>
+  <p style="color:var(--mt);font-size:.88rem">${d.ti} — <strong>${d.sub}</strong></p>
+  <div class="qr-wrap">
+   <div style="font-size:.78rem;font-weight:800;color:#047857">A.C.E.H. HERITAGE QR</div>
+   <img id="qrImg" src="${qrImg}" alt="QR ${d.id}">
+   <div style="font-family:monospace;font-weight:800">${url}</div>
+   <div style="font-size:.78rem;color:var(--mt);margin-top:4px">Route: /q/${d.id}</div>
+  </div>
+  <div class="act-row">
+   <button class="act-btn" onclick="printSingleQR('${d.id}')">${t.printQr}</button>
+   <button class="act-btn sec" onclick="downloadQR('${d.id}')">${t.downloadQr}</button>
+   <button class="act-btn sec" onclick="copyText('${url}')">${t.copyLink}</button>
+  </div>
+ `;
+ document.getElementById('mdl').classList.add('op');
+}
+
+function printSingleQR(id){
+ const d=D.find(x=>x.id===id);const url=qrUrl(id);
+ const qr='https://api.qrserver.com/v1/create-qr-code/?size=360x360&data='+encodeURIComponent(url);
+ const pa=document.getElementById('printArea');
+ pa.style.display='block';
+ pa.innerHTML=`
+  <div style="border:4px solid #065f46;border-radius:20px;padding:28px;max-width:460px;margin:auto">
+   <div style="color:#065f46;font-weight:900;font-size:20px;letter-spacing:1px">A.C.E.H. — BANDA ACEH HERITAGE</div>
+   <div style="font-size:26px;font-weight:900;margin:10px 0 4px">${d.ti}</div>
+   <div style="font-style:italic;color:#444">${d.sub}</div>
+   <img src="${qr}" style="width:280px;height:280px;margin:16px auto;display:block">
+   <div style="font-size:16px;font-weight:800">SCAN QR UNTUK PANDUAN ETIKA & AUDIO</div>
+   <div style="font-size:13px;color:#333;margin-top:6px">Serambi Mekkah • Peumulia Jamee</div>
+   <div style="font-family:monospace;font-size:12px;margin-top:10px">${url} • /q/${d.id}</div>
+  </div>`;
+ window.print();
+ setTimeout(()=>{pa.style.display='none'},500);
+}
+
+function downloadQR(id){
+ const url=qrUrl(id);
+ const a=document.createElement('a');
+ a.href='https://api.qrserver.com/v1/create-qr-code/?size=600x600&data='+encodeURIComponent(url);
+ a.download='QR-'+id+'.png';
+ a.target='_blank';
+ a.click();
+}
+
+/* ===== TTS CROSS-BROWSER (Web Speech + Google Audio Fallback) ===== */
+let voices=[];
+function loadVoices(){if('speechSynthesis' in window)voices=speechSynthesis.getVoices()||[]}
+if('speechSynthesis' in window){loadVoices();speechSynthesis.onvoiceschanged=loadVoices}
+
+function stopAudio(){
+ if('speechSynthesis' in window)try{speechSynthesis.cancel()}catch(e){}
+ const au=document.getElementById('ttsAudio');if(au){au.pause();au.currentTime=0}
+}
+function speakText(text){
+ stopAudio();
+ const tl=L==='id'?'id':'en';
+ const webOK=('speechSynthesis' in window);
+ if(webOK){
   try{
-    const res=await fetch('https://api.github.com/repos/vionalisva-star/ACEH-GUIDE/contents');
-    const files=await res.json();
-    IMGS=files.filter(f=>/\.(jpg|jpeg|png|webp)$/i.test(f.name)).map(f=>f.name).sort();
+   const u=new SpeechSynthesisUtterance(text);
+   u.lang=tl==='id'?'id-ID':'en-US';
+   u.rate=R;u.volume=1;
+   const v=voices.find(x=>x.lang.toLowerCase().startsWith(tl))||voices.find(x=>x.lang.toLowerCase().startsWith('id'))||voices.find(x=>x.lang.toLowerCase().startsWith('en'));
+   if(v)u.voice=v;
+   let started=false;
+   u.onstart=()=>{started=true};
+   speechSynthesis.speak(u);
+   setTimeout(()=>{
+    if(!started&&!speechSynthesis.speaking){fallbackGoogleTTS(text,tl)}
+   },700);
+   return;
   }catch(e){}
-  renderList();
+ }
+ fallbackGoogleTTS(text,tl);
 }
-function setLang(l){L=l;document.getElementById('bi').classList.toggle('on',l==='id');document.getElementById('be').classList.toggle('on',l==='en');document.getElementById('wt').innerText=H[l].wt;document.getElementById('wd').innerText=H[l].wd;document.getElementById('ma').innerText=H[l].ma;renderList()}
-function setTheme(m){document.body.classList.toggle('dk',m==='dark');document.getElementById('tl').classList.toggle('th',m==='light');document.getElementById('td').classList.toggle('th',m==='dark')}
-function cycleFont(){F=(F+1)%3;document.body.classList.remove('lg','xl');document.getElementById('bf').innerText=['T A (Normal)','T A (Besar)','T A (Ekstra)'][F];if(F===1)document.body.classList.add('lg');if(F===2)document.body.classList.add('xl')}
-function renderList(){
-  const s=document.getElementById('q').value.toLowerCase(),c=document.getElementById('cat').value,ls=document.getElementById('ls');
-  ls.innerHTML='';
-  D.filter(d=>(c==='all'||d.cat===c)&&((L==='id'?d.ti:d.te).toLowerCase().includes(s)||d.cat.toLowerCase().includes(s))).forEach((d,i)=>{
-    const img=getImg(d,i);
-    const el=document.createElement('div');el.className='card';el.onclick=()=>openD(d.id);
-    el.innerHTML=(img?'<img src="'+img+'" alt="'+d.ti+'">':'')+'<div class="cbody"><div class="row"><span class="pill">'+d.cat+'</span><span class="rate">★ '+d.rate+'</span></div><h3>'+(L==='id'?d.ti:d.te)+'</h3><p>'+(L==='id'?d.di:d.de)+'</p><div class="meta">🕒 '+d.st+'</div></div>';
-    ls.appendChild(el);
-  });
+function fallbackGoogleTTS(text,tl){
+ const au=document.getElementById('ttsAudio');
+ const chunks=text.match(/.{1,170}(\s|$)/g)||[text];
+ let i=0;
+ function playNext(){
+  if(i>=chunks.length)return;
+  const q=chunks[i].trim();
+  if(!q){i++;return playNext()}
+  au.src='https://translate.google.com/translate_tts?ie=UTF-8&q='+encodeURIComponent(q)+'&tl='+tl+'&client=tw-ob';
+  au.playbackRate=R;
+  au.play().catch(()=>{});
+  i++;
+ }
+ au.onended=playNext;
+ playNext();
 }
-function openD(id){
-  cur=D.find(x=>x.id===id);
-  const idx=D.indexOf(cur),img=getImg(cur,idx);
-  const ti=L==='id'?cur.ti:cur.te,di=L==='id'?cur.di:cur.de,et=L==='id'?cur.et_i:cur.et_e;
-  let pickHtml='';
-  if(IMGS.length){
-    pickHtml='<div style="margin-top:8px"><div style="font-size:.78rem;font-weight:800">'+H[L].ch+':</div><div class="pick">'+IMGS.map(n=>'<img src="./'+n+'" onclick="setPhoto(\''+cur.id+'\',\''+n+'\')">').join('')+'</div></div>';
-  }
-  document.getElementById('mc').innerHTML='<span class="pill">'+cur.cat+' • ★ '+cur.rate+'</span><h2 style="margin:8px 0 4px;font-weight:900">'+ti+'</h2><p style="color:var(--mt);font-size:.88rem">🕒 '+cur.st+' • 📍 Banda Aceh</p>'+(img?'<img class="hero" src="'+img+'">':'')+'<p>'+di+'</p><div class="sec"><strong>'+H[L].et+'</strong><p style="margin-top:6px;font-size:.92rem">'+et+'</p><div class="tts"><button class="rd" onclick="speakCur()">'+H[L].rd+'</button><button class="sp" onclick="rate(this)">'+R+'x</button></div></div>'+pickHtml;
-  document.getElementById('mdl').classList.add('op');
-}
-function setPhoto(id,name){PHOTO_MAP[id]=name;localStorage.setItem('aceh_photo_map',JSON.stringify(PHOTO_MAP));renderList();openD(id)}
-function closeM(){document.getElementById('mdl').classList.remove('op');if('speechSynthesis' in window)speechSynthesis.cancel()}
+function welcomeAudio(){speakText(TXT[L].wTitle+'. '+TXT[L].wDesc)}
 function rate(b){R=R===1?1.25:(R===1.25?1.5:1);document.querySelectorAll('.sp').forEach(x=>x.innerText=R+'x')}
-function speak(t){if(!('speechSynthesis' in window))return alert('Browser tidak mendukung suara');speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=L==='id'?'id-ID':'en-US';u.rate=R;speechSynthesis.speak(u)}
-function speakCur(){if(!cur)return;const ti=L==='id'?cur.ti:cur.te,di=L==='id'?cur.di:cur.de,et=L==='id'?cur.et_i:cur.et_e;speak(ti+'. '+di+'. '+et)}
-function welcomeAudio(){speak(H[L].wt+'. '+H[L].wd)}
+
+/* ===== ADMIN LOGIN & CMS ===== */
+function openAdmin(){
+ if(!isAdmin){
+  document.getElementById('mc').innerHTML=`
+   <h2 style="font-weight:900;margin-bottom:8px">🔐 Login Admin CMS</h2>
+   <p style="font-size:.85rem;color:var(--mt);margin-bottom:12px">Masukkan email & password admin A.C.E.H.</p>
+   <input id="admEmail" style="width:100%;margin-bottom:8px" placeholder="adminacehsite@gmail.com" value="adminacehsite@gmail.com">
+   <input id="admPass" type="password" style="width:100%;margin-bottom:12px" placeholder="Password" value="qwerty123">
+   <button class="act-btn" style="width:100%" onclick="doLogin()">Masuk Admin</button>
+  `;
+  document.getElementById('mdl').classList.add('op');
+  return;
+ }
+ renderAdminPanel();
+}
+function doLogin(){
+ const e=document.getElementById('admEmail').value.trim(),p=document.getElementById('admPass').value.trim();
+ if(e===ADMIN_EMAIL&&p===ADMIN_PASS){
+  isAdmin=true;sessionStorage.setItem('aceh_admin','1');renderAdminPanel();
+ }else{alert('Email atau password salah! Gunakan adminacehsite@gmail.com / qwerty123')}
+}
+function renderAdminPanel(){
+ let opts=D.map(d=>`<option value="${d.id}">${d.id} — ${d.ti}</option>`).join('');
+ document.getElementById('mc').innerHTML=`
+  <h2 style="font-weight:900;margin-bottom:6px">🛠️ Admin CMS A.C.E.H.</h2>
+  <p style="font-size:.82rem;color:var(--mt);margin-bottom:10px">Login: ${ADMIN_EMAIL}</p>
+  <label style="font-size:.8rem;font-weight:800">Pilih Destinasi:</label>
+  <select id="admSel" style="width:100%;margin:6px 0 10px" onchange="fillAdmin()">${opts}</select>
+  <input id="admTi" style="width:100%;margin-bottom:8px" placeholder="Nama Destinasi (ID)">
+  <textarea id="admDi" rows="3" style="width:100%;margin-bottom:8px" placeholder="Deskripsi (ID)"></textarea>
+  <div class="pick" id="admPhotos"></div>
+  <div class="act-row">
+   <button class="act-btn" onclick="saveAdmin()">💾 Simpan Perubahan</button>
+   <button class="act-btn sec" onclick="resetAdmin()">♻️ Reset Data</button>
+  </div>
+  <div class="act-row">
+   <button class="act-btn sec" onclick="exportAllQR()">🖨️ Cetak Semua QR (8)</button>
+   <button class="act-btn sec" onclick="openShare()">📤 Pesan untuk Tim</button>
+  </div>
+ `;
+ fillAdmin();
+ document.getElementById('mdl').classList.add('op');
+}
+function fillAdmin(){
+ const id=document.getElementById('admSel').value,d=D.find(x=>x.id===id);if(!d)return;
+ document.getElementById('admTi').value=d.ti;
+ document.getElementById('admDi').value=d.di;
+ const ph=document.getElementById('admPhotos');
+ ph.innerHTML=IMGS.map(n=>`<img src="./${n}" onclick="assignPhoto('${id}','${n}')" title="Pilih foto">`).join('');
+}
+function assignPhoto(id,name){
+ PHOTO_MAP[id]=name;localStorage.setItem('aceh_photo_map',JSON.stringify(PHOTO_MAP));
+ alert('Foto untuk '+id+' berhasil diganti!');
+ routeAndRender();
+}
+function saveAdmin(){
+ const id=document.getElementById('admSel').value,d=D.find(x=>x.id===id);if(!d)return;
+ d.ti=document.getElementById('admTi').value.trim()||d.ti;
+ d.di=document.getElementById('admDi').value.trim()||d.di;
+ localStorage.setItem('aceh_custom_data',JSON.stringify(D));
+ alert('Perubahan tersimpan di perangkat ini.');
+ routeAndRender();
+}
+function resetAdmin(){
+ if(!confirm('Reset semua data ke bawaan 8 destinasi?'))return;
+ localStorage.removeItem('aceh_custom_data');D=JSON.parse(JSON.stringify(BASE_D));
+ alert('Data dikembalikan ke bawaan.');routeAndRender();
+}
+function exportAllQR(){
+ const pa=document.getElementById('printArea');pa.style.display='block';
+ pa.innerHTML=D.map(d=>{
+  const url=qrUrl(d.id);
+  return `<div style="page-break-after:always;border:3px solid #065f46;border-radius:16px;padding:20px;margin:12px auto;max-width:420px">
+   <div style="color:#065f46;font-weight:900">A.C.E.H. — BANDA ACEH</div>
+   <div style="font-size:22px;font-weight:900;margin:6px 0">${d.ti}</div>
+   <img src="https://api.qrserver.com/v1/create-qr-code/?size=260x260&data=${encodeURIComponent(url)}" style="width:240px;height:240px;display:block;margin:10px auto">
+   <div style="font-weight:800">SCAN UNTUK PANDUAN & AUDIO</div>
+   <div style="font-family:monospace;font-size:12px">${url} • /q/${d.id}</div>
+  </div>`;
+ }).join('');
+ window.print();
+ setTimeout(()=>{pa.style.display='none'},500);
+}
+
+/* ===== SHARE MESSAGE KE TEMAN TIM (seperti screenshot WhatsApp) ===== */
+function getShareMessage(){
+ const base=getOrigin();
+ return `Assalamu'alaikum, berikut link website nya,\n${base}/\nlogin ->\nemail :\n${ADMIN_EMAIL}\nPass : ${ADMIN_PASS}`;
+}
+function openShare(){
+ const msg=getShareMessage();
+ document.getElementById('mc').innerHTML=`
+  <h2 style="font-weight:900;margin-bottom:8px">📤 Kirim ke Teman Tim</h2>
+  <p style="font-size:.84rem;color:var(--mt);margin-bottom:10px">Salin atau kirim langsung pesan berikut ke WhatsApp tim:</p>
+  <textarea id="shareTxt" rows="7" style="width:100%;font-family:monospace">${msg}</textarea>
+  <div class="act-row">
+   <button class="act-btn" onclick="copyShare()">📋 Salin Pesan</button>
+   <button class="act-btn sec" onclick="waShare()">🟢 Kirim ke WhatsApp</button>
+  </div>
+ `;
+ document.getElementById('mdl').classList.add('op');
+}
+function copyShare(){copyText(document.getElementById('shareTxt').value)}
+function waShare(){window.open('https://wa.me/?text='+encodeURIComponent(getShareMessage()),'_blank')}
+function copyText(t){
+ if(navigator.clipboard){navigator.clipboard.writeText(t).then(()=>alert('Berhasil disalin!'))}
+ else{const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();alert('Berhasil disalin!')}
+}
+
+/* ===== KONTROL HEADER ===== */
+function setLang(l){
+ L=l;document.getElementById('bi').classList.toggle('on',l==='id');document.getElementById('be').classList.toggle('on',l==='en');
+ routeAndRender();
+}
+function setTheme(m){
+ document.body.classList.remove('dk','hc');
+ if(m==='dark')document.body.classList.add('dk');
+ if(m==='hc')document.body.classList.add('hc');
+ document.getElementById('tl').classList.toggle('th',m==='light');
+ document.getElementById('td').classList.toggle('th',m==='dark');
+ document.getElementById('thc').classList.toggle('th',m==='hc');
+}
+function cycleFont(){
+ F=(F+1)%3;document.body.classList.remove('lg','xl');
+ document.getElementById('bf').innerText=['T A (Normal)','T A (Besar)','T A (Ekstra)'][F];
+ if(F===1)document.body.classList.add('lg');if(F===2)document.body.classList.add('xl');
+}
+function closeM(){document.getElementById('mdl').classList.remove('op');stopAudio()}
+
+/* ===== INIT ===== */
 loadPhotos();
 </script>
 </body>
